@@ -1,0 +1,242 @@
+/* Estilos Gerais */
+body {
+  margin: 0;
+  font-family: "Outfit-Regular", sans-serif;
+  background-color: #3b82f6;
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+/* Cabeçalho */
+.login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.logo {
+  border-radius: 100px;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+}
+
+.welcome-message {
+  font-family: "Outfit-Bold", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Formulário */
+.login-form {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.form-title {
+  font-family: "Outfit-Regular", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.input-label {
+  font-family: "Outfit-Bold", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  opacity: 0.8;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+  color: #333;
+}
+
+.form-input::placeholder {
+  color: #666;
+  opacity: 0.6;
+}
+
+/* Lembrar senha e esqueci senha */
+.remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.remember-checkbox {
+  width: 25px;
+  height: 25px;
+  background-color: #d9d9d9;
+  appearance: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.remember-checkbox:checked {
+  background-color: #002258;
+}
+
+.remember-label {
+  font-family: "Outfit-Regular", sans-serif;
+  font-size: 1rem;
+}
+
+.forgot-password {
+  font-family: "Outfit-Regular", sans-serif;
+  font-size: 1rem;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.forgot-password span {
+  font-family: "Outfit-Bold", sans-serif;
+  font-weight: 700;
+}
+
+/* Botão de login */
+.login-button {
+  width: 100%;
+  background-color: #002258;
+  color: #ffffff;
+  font-family: "Outfit-Bold", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: 15px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.login-button:hover {
+  background-color: #003580;
+}
+
+/* Seção de cadastro */
+.register-section {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.register-text {
+  font-family: "Outfit-Regular", sans-serif;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.register-link {
+  font-family: "Outfit-Bold", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Media Queries para responsividade */
+@media (max-width: 768px) {
+  .welcome-message {
+    font-size: 1.5rem;
+  }
+  
+  .login-form {
+    padding: 20px;
+  }
+  
+  .form-title {
+    font-size: 1.3rem;
+  }
+  
+  .input-label {
+    font-size: 1rem;
+  }
+  
+  .login-button {
+    font-size: 1.2rem;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .welcome-message {
+    font-size: 1.3rem;
+  }
+  
+  .remember-forgot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .register-text, .register-link {
+    font-size: 1rem;
+  }
+}
+.alto-contraste,
+.alto-contraste * {
+    background-color: #000 !important;
+    color: #fff !important;
+    border-color: #fff !important;
+}
+
+.alto-contraste a,
+.alto-contraste a * {
+    color: #ffff00 !important;
+}
+
+.alto-contraste button,
+.alto-contraste input,
+.alto-contraste select,
+.alto-contraste textarea {
+    background-color: #ffff00 !important;
+    color: #000 !important;
+    border: 2px solid #fff !important;
+}
+
+.alto-contraste .course-card,
+.alto-contraste .card {
+    background-color: #000 !important;
+    border: 2px solid #fff !important;
+}

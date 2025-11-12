@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notícias - TecCursos</title>
+  <link rel="stylesheet" href="noticias.css">
+  <link rel="stylesheet" href="../acessibilidade.css">
+  <script src="../acessibilidade.js"></script>
+</head>
+<body>
+  <div class="barra-acessibilidade">
+    <button id="aumentarFonte" title="Aumentar fonte">A +</button>
+    <button id="diminuirFonte" title="Diminuir fonte">A -</button>
+    <button id="fontePadrao" title="Fonte padrão">A</button>
+    <button id="contraste" title="Alto contraste">Contraste</button>
+  </div>
+  <!-- Botão Voltar ao Topo -->
+  <button id="topButton" title="Voltar ao topo">↑</button>
+  <header class="header">
+    <a href="../perfil/index.html"><img class="logo" src="frame1.svg" alt="Perfil"></a>
+    <a href=""><img class="menu-icon" src="frame0.svg" alt="Menu"></a>
+  </header>
+
+  <main class="main-content">
+    <h1 class="page-title">Bem-vindo ao TecCursos!</h1>
+    
+    <p class="page-subtitle">
+      Seu ponto de partida para o futuro da tecnologia.<br>
+      Descubra cursos atualizados, práticos e pensados para acelerar sua carreira no universo digital.
+    </p>
+
+    <nav class="navigation-menu">
+      <div class="nav-button">
+        <a href="../cursos/index.html" class="nav-link">Cursos</a>
+      </div>
+      <div class="nav-button active">
+        <span class="nav-link">Notícias</span>
+      </div>
+      <div class="nav-button">
+        <a href="../contato/index.html" class="nav-link">Contato</a>
+      </div>
+    </nav>
+
+    <h2 class="section-title">Notícias Recentes:</h2>
+
+    <div class="news-container">
+      <div class="news-card">
+        <img class="news-image" src="image0.png" alt="IA na Educação">
+        <div class="news-info">
+          <h3 class="news-title">IA começa a transformar a forma de ensinar</h3>
+          <div class="news-meta">
+            <span class="news-date">05/04/2025</span>
+            <span class="news-category">Educação</span>
+          </div>
+          <p class="news-description">
+            Escolas estão adotando ferramentas baseadas em Inteligência Artificial para personalizar o ensino e automatizar correções.
+          </p>
+          <button class="news-button">Ver mais</button>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <img class="news-image" src="image1.png" alt="Mulheres na Tecnologia">
+        <div class="news-info">
+          <h3 class="news-title">Mulheres na Tecnologia</h3>
+          <div class="news-meta">
+            <span class="news-date">07/04/2025</span>
+            <span class="news-category">Diversidade</span>
+          </div>
+          <p class="news-description">
+            A presença feminina no mercado de tecnologia aumentou 28% em 2024, e iniciativas de inclusão estão fazendo a diferença.
+          </p>
+          <button class="news-button">Ver mais</button>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <img class="news-image" src="image2.png" alt="Programação nas Escolas">
+        <div class="news-info">
+          <h3 class="news-title">Programação será matéria escolar no Brasil</h3>
+          <div class="news-meta">
+            <span class="news-date">09/04/2025</span>
+            <span class="news-category">Tendência</span>
+          </div>
+          <p class="news-description">
+            A partir de 2026, escolas públicas brasileiras terão aulas obrigatórias de programação e robótica a partir do 6º ano.
+          </p>
+          <button class="news-button">Ver mais</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="more-news">
+      <button class="more-button">Ver mais notícias</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-text">
+      © 2025 TecCursos - Todos os direitos reservados.<br>
+      ✉ contato@teccursos.com
+    </p>
+  </footer>
+    <!-- Widget VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="acessibilidade.js"></script>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    // Inicializa VLibras
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+    
+    // Controle do botão Libras
+    document.getElementById('librasButton').addEventListener('click', function() {
+      const vwAccessButton = document.querySelector('[vw-access-button]');
+      if (vwAccessButton) {
+        vwAccessButton.click();
+      }
+    });
+  </script>
+</body>
+</html>

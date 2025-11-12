@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - TecCursos</title>
+  <link rel="stylesheet" href="./login.css">
+  <link rel="stylesheet" href="../acessibilidade.css">
+  <script src="../acessibilidade.js"></script>
+  <style>
+    a, button, input, select, h1, h2, h3, h4, h5, * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: none;
+      text-decoration: none;
+      background: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    menu, ol, ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+  
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-header">
+      <img class="logo" src="logo-30.png" alt="TecCursos Logo">
+      <h1 class="welcome-message">Bem-vindo de volta ao TecCursos!</h1>
+    </div>
+    <div class="barra-acessibilidade">
+    <button id="aumentarFonte" title="Aumentar fonte">A +</button>
+    <button id="diminuirFonte" title="Diminuir fonte">A -</button>
+    <button id="fontePadrao" title="Fonte padrão">A</button>
+    <button id="contraste" title="Alto contraste">Contraste</button>
+  </div>
+
+  <!-- Botão Voltar ao Topo -->
+  <button id="topButton" title="Voltar ao topo">↑</button>
+    <form class="login-form">
+      <h2 class="form-title">Login</h2>
+      
+      <div class="form-group">
+        <label for="email" class="input-label">E-mail</label>
+        <input type="email" id="email" class="form-input" placeholder="Digite seu e-mail">
+      </div>
+      
+      <div class="form-group">
+        <label for="password" class="input-label">Senha</label>
+        <input type="password" id="password" class="form-input" placeholder="Digite sua senha">
+      </div>
+      
+      <div class="remember-forgot">
+        <div class="remember-me">
+          <input type="checkbox" id="remember" class="remember-checkbox">
+          <label for="remember" class="remember-label">Lembrar de mim</label>
+        </div>
+        <a href="#" class="forgot-password">Esqueceu sua senha? <span>Clique aqui!</span></a>
+      </div>
+      
+      <button type="button" class="login-button" onclick="window.location.href='../cursos/index.html'">Entrar</button>
+    </form>
+
+    <div class="register-section">
+      <p class="register-text">Ainda não tem uma conta?</p>
+      <a href="../registerscreen/index.html" class="register-link">Cadastrar-se</a>
+    </div>
+  </div>
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="acessibilidade.js"></script>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    // Inicializa VLibras
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+    
+    // Controle do botão Libras
+    document.getElementById('librasButton').addEventListener('click', function() {
+      const vwAccessButton = document.querySelector('[vw-access-button]');
+      if (vwAccessButton) {
+        vwAccessButton.click();
+      }
+    });
+  </script>
+</body>
+</html>

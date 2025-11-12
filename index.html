@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aprenda Fácil - Plataforma de cursos online simples e intuitiva para todos os níveis">
+    <title>Aprenda Fácil - Cursos Online para Todos</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Design System -->
+    <link rel="stylesheet" href="src/css/design-system.css">
+    <link rel="stylesheet" href="src/css/acessibilidade.css">
+</head>
+<body>
+    <!-- Widget de Acessibilidade -->
+    <div class="accessibility-widget">
+        <button class="accessibility-toggle" aria-label="Abrir menu de acessibilidade" style="font-size: 2rem;">
+            ♿
+        </button>
+        
+        <div class="accessibility-menu">
+            <h3>Acessibilidade</h3>
+            <button onclick="accessibilityManager.increaseFont()" aria-label="Aumentar fonte">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg>
+                Aumentar Fonte
+            </button>
+            <button onclick="accessibilityManager.decreaseFont()" aria-label="Diminuir fonte">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg>
+                Diminuir Fonte
+            </button>
+            <button onclick="accessibilityManager.resetFont()" aria-label="Restaurar fonte">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+                Fonte Padrão
+            </button>
+            <button onclick="accessibilityManager.toggleHighContrast()" aria-label="Alto contraste">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93s3.05-7.44 7-7.93v15.86zm2-15.86c1.03.13 2 .45 2.87.93H13v-.93zM13 7h5.24c.25.31.48.65.68 1H13V7zm0 3h6.74c.08.33.15.66.19 1H13v-1zm0 9.93V19h2.87c-.87.48-1.84.8-2.87.93zM18.24 17H13v-1h5.92c-.2.35-.43.69-.68 1zm1.5-3H13v-1h6.93c-.04.34-.11.67-.19 1z"/></svg>
+                Alto Contraste
+            </button>
+        </div>
+    </div>
+
+    <!-- Header com Navigation -->
+    <header style="background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000;">
+        <nav class="container" style="display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary-500), var(--secondary-500)); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1.25rem;">A</div>
+                <span style="font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; color: var(--gray-800);">Aprenda Fácil</span>
+            </div>
+            
+            <div class="nav-links" style="display: flex; gap: 2rem; align-items: center;">
+                <a href="#cursos" style="color: var(--gray-700); font-weight: 600; transition: color var(--transition-fast);">Cursos</a>
+                <a href="#como-funciona" style="color: var(--gray-700); font-weight: 600; transition: color var(--transition-fast);">Como Funciona</a>
+                <a href="pages/loginscreen/index.html" class="btn btn-primary btn-sm">Entrar</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" style="display: none; background: none; border: none; font-size: 1.5rem; color: var(--gray-700);">☰</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section com Onboarding -->
+    <section class="hero" style="background: linear-gradient(135deg, var(--primary-500) 0%, var(--secondary-500) 100%); padding: 5rem 0; color: white; position: relative; overflow: hidden;">
+        <div class="container" style="position: relative; z-index: 1; text-align: center;">
+            <div class="tooltip" style="display: inline-block; margin-bottom: 1rem;">
+                <span class="badge badge-success" style="background: rgba(255,255,255,0.2); color: white; font-size: var(--text-sm); padding: 0.5rem 1rem;">
+                    Novo: Sistema de Recomendação Personalizada
+                </span>
+                <span class="tooltip-text">Receba sugestões de cursos baseadas no seu perfil!</span>
+            </div>
+            
+            <h1 style="font-family: var(--font-display); font-size: var(--text-5xl); font-weight: 800; margin-bottom: 1.5rem; line-height: 1.2;">
+                Aprenda no Seu Ritmo,<br>
+                <span style="background: linear-gradient(to right, #ffd89b, #19547b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Alcance Seus Objetivos</span>
+            </h1>
+            
+            <p style="font-size: var(--text-xl); margin-bottom: 2.5rem; max-width: 700px; margin-left: auto; margin-right: auto; opacity: 0.95;">
+                Interface simples e intuitiva para quem está começando. Tutoriais passo a passo, vídeos curtos e conteúdo interativo para facilitar seu aprendizado.
+            </p>
+            
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem;">
+                <a href="pages/registerscreen/index.html" class="btn btn-primary btn-lg" style="background: white; color: var(--primary-600); font-weight: 700;">
+                    Começar Agora - Grátis
+                </a>
+                <button onclick="startTour()" class="btn btn-lg" style="background: rgba(255,255,255,0.2); color: white; backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.3);">
+                    Ver Como Funciona
+                </button>
+            </div>
+
+            <!-- Categorias de Nível -->
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <div class="tooltip">
+                    <div class="badge badge-success" style="background: var(--nivel-basico); color: white; padding: 0.5rem 1rem; font-size: var(--text-sm);">
+                        Iniciante
+                    </div>
+                    <span class="tooltip-text">Nunca estudou? Comece aqui!</span>
+                </div>
+                <div class="tooltip">
+                    <div class="badge badge-warning" style="background: var(--nivel-intermediario); color: white; padding: 0.5rem 1rem; font-size: var(--text-sm);">
+                        Intermediário
+                    </div>
+                    <span class="tooltip-text">Já tem conhecimento básico</span>
+                </div>
+                <div class="tooltip">
+                    <div class="badge badge-error" style="background: var(--nivel-avancado); color: white; padding: 0.5rem 1rem; font-size: var(--text-sm);">
+                        Avançado
+                    </div>
+                    <span class="tooltip-text">Especialização profissional</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Como Funciona - Progressive Disclosure -->
+    <section id="como-funciona" style="padding: 5rem 0; background: white;">
+        <div class="container">
+            <!-- Breadcrumbs -->
+            <div class="breadcrumbs">
+                <a href="#">Início</a>
+                <span class="breadcrumbs-separator">›</span>
+                <span>Como Funciona</span>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="font-family: var(--font-display); font-size: var(--text-4xl); font-weight: 700; color: var(--gray-800); margin-bottom: 1rem;">
+                    Simples em 3 Passos
+                </h2>
+                <p style="font-size: var(--text-lg); color: var(--gray-600); max-width: 600px; margin: 0 auto;">
+                    Nossa plataforma foi desenhada para ser intuitiva, mesmo para quem nunca estudou online
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3" style="gap: 2rem;">
+                <!-- Passo 1 -->
+                <div class="card" style="text-align: center; padding: 2rem;">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, var(--primary-500), var(--secondary-500)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white; font-weight: 700;">
+                        1
+                    </div>
+                    <h3 style="font-weight: 700; font-size: var(--text-xl); margin-bottom: 1rem; color: var(--gray-800);">
+                        Faça seu Cadastro
+                    </h3>
+                    <p style="color: var(--gray-600); margin-bottom: 1rem;">
+                        Rápido e fácil! Responda algumas perguntas sobre seus interesses e vamos recomendar os melhores cursos para você.
+                    </p>
+                    <button onclick="toggleDetails('step1')" class="btn btn-ghost btn-sm">
+                        Ver detalhes ↓
+                    </button>
+                    <div id="step1" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--gray-50); border-radius: var(--radius-md); text-align: left;">
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 0.5rem 0; display: flex; gap: 0.5rem;">
+                                <span style="color: var(--success-500);">✓</span>
+                                <span>Cadastro em menos de 2 minutos</span>
+                            </li>
+                            <li style="padding: 0.5rem 0; display: flex; gap: 0.5rem;">
+                                <span style="color: var(--success-500);">✓</span>
+                                <span>Sistema de recomendação inteligente</span>
+                            </li>
+                            <li style="padding: 0.5rem 0; display: flex; gap: 0.5rem;">
+                                <span style="color: var(--success-500);">✓</span>
+                                <span>Perfil personalizado</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="card" style="text-align: center; padding: 2rem;">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, var(--primary-500), var(--secondary-500)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white; font-weight: 700;">
+                        2
+                    </div>
+                    <h3 style="font-weight: 700; font-size: var(--text-xl); margin-bottom: 1rem; color: var(--gray-800);">
+                        Escolha seu Curso
+                    </h3>
+                    <p style="color: var(--gray-600); margin-bottom: 1rem;">
+                        Navegue por categorias de nível (básico, intermediário, avançado) e escolha o que mais combina com você.
+                    </p>
+                    <button onclick="toggleDetails('step2')" class="btn btn-ghost btn-sm">
+                        Ver detalhes ↓
+                    </button>
+                    <div id="step2" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--gray-50); border-radius: var(--radius-md); text-align: left;">
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 0.5rem 0; display: flex; gap: 0.5rem;">
+                                <span style="color: var(--success-500);">✓</span>
+                                <span>Filtros por nível de conhecimento</span>
+                            </li>
+                            <li style="padding: 0.5rem 0; display: flex; gap: 0.5rem;">
+                                <span style="color: var(--success-500);">✓</span>
+                                <span>Preview gratuito de cada curso</span>
+                            </li>
+                            <li style="padding: 0.5rem 0; display: flex; gap: 0.5rem;">
+                                <span style="color: var(--success-500);">✓</span>
+                                <span>Avaliações de outros alunos</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="card" style="text-align: center; padding: 2rem;">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, var(--primary-500), var(--secondary-500)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white; font-weight: 700;">
+                        3
+                    </div>
+                    <h3 style="font-weight: 700; font-size: var(--text-xl); margin-bottom: 1rem; color: var(--gray-800);">
+                        Aprenda e Pratique
+                    </h3>
+                    <p style="color: var(--gray-600); margin-bottom: 1rem;">
+                        Assista vídeos curtos, faça exercícios práticos e acompanhe seu progresso em tempo real.
+                    </p>
+                    <button onclick="toggleDetails('step3')" class="btn btn-ghost btn-sm">
+                        Ver detalhes ↓
+                    </button>
+                    <div id="step3" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--gray-50); border-radius: var(--radius-md); text-align: left;">
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 0.5rem 0; display: flex; gap: 0.5rem;">
+                                <span style="color: var(--success-500);">✓</span>
+                                <span>Vídeos de 5-10 minutos</span>
+                            </li>
+                            <li style="padding: 0.5rem 0; display: flex; gap: 0.5rem;">
+                                <span style="color: var(--success-500);">✓</span>
+                                <span>Exercícios práticos interativos</span>
+                            </li>
+                            <li style="padding: 0.5rem 0; display: flex; gap: 0.5rem;">
+                                <span style="color: var(--success-500);">✓</span>
+                                <span>Certificado ao concluir</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais - Mobile Optimized -->
+    <section id="cursos" style="padding: 5rem 0; background: white;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="font-family: var(--font-display); font-size: var(--text-4xl); font-weight: 700; color: var(--gray-800); margin-bottom: 1rem;">
+                    Por que Escolher a Aprenda Fácil?
+                </h2>
+                <p style="font-size: var(--text-lg); color: var(--gray-600);">
+                    Projetado especialmente para quem está começando
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2" style="gap: 2rem;">
+                <div class="card" style="padding: 2rem;">
+                    <h3 style="font-weight: 700; font-size: var(--text-xl); margin-bottom: 1rem; color: var(--gray-800);">
+                        100% Responsivo
+                    </h3>
+                    <p style="color: var(--gray-600);">
+                        Acesse de qualquer dispositivo - celular, tablet ou computador. Interface otimizada para mobile com gestos intuitivos.
+                    </p>
+                </div>
+
+                <div class="card" style="padding: 2rem;">
+                    <h3 style="font-weight: 700; font-size: var(--text-xl); margin-bottom: 1rem; color: var(--gray-800);">
+                        Recomendações Personalizadas
+                    </h3>
+                    <p style="color: var(--gray-600);">
+                        Sistema inteligente que sugere cursos baseados no seu perfil, interesses e progresso de aprendizado.
+                    </p>
+                </div>
+
+                <div class="card" style="padding: 2rem;">
+                    <h3 style="font-weight: 700; font-size: var(--text-xl); margin-bottom: 1rem; color: var(--gray-800);">
+                        Vídeos Curtos e Práticos
+                    </h3>
+                    <p style="color: var(--gray-600);">
+                        Aulas de 5-10 minutos focadas no essencial. Aprenda no seu tempo, sem sobrecarga de informação.
+                    </p>
+                </div>
+
+                <div class="card" style="padding: 2rem;">
+                    <h3 style="font-weight: 700; font-size: var(--text-xl); margin-bottom: 1rem; color: var(--gray-800);">
+                        Tutoriais Passo a Passo
+                    </h3>
+                    <p style="color: var(--gray-600);">
+                        Guias visuais detalhados que explicam cada ação. Perfeito para quem nunca usou uma plataforma online.
+                    </p>
+                </div>
+
+                <div class="card" style="padding: 2rem;">
+                    <h3 style="font-weight: 700; font-size: var(--text-xl); margin-bottom: 1rem; color: var(--gray-800);">
+                        Conteúdo Interativo
+                    </h3>
+                    <p style="color: var(--gray-600);">
+                        Exercícios práticos, quizzes dinâmicos e projetos reais para aplicar o que aprendeu imediatamente.
+                    </p>
+                </div>
+
+                <div class="card" style="padding: 2rem;">
+                    <h3 style="font-weight: 700; font-size: var(--text-xl); margin-bottom: 1rem; color: var(--gray-800);">
+                        Totalmente Acessível
+                    </h3>
+                    <p style="color: var(--gray-600);">
+                        Controles de acessibilidade, alto contraste, ajuste de fonte e integração com VLibras para inclusão total.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="padding: 5rem 0; background: linear-gradient(135deg, var(--primary-500) 0%, var(--secondary-500) 100%); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="font-family: var(--font-display); font-size: var(--text-4xl); font-weight: 700; margin-bottom: 1.5rem;">
+                Comece Sua Jornada de Aprendizado Hoje
+            </h2>
+            <p style="font-size: var(--text-xl); margin-bottom: 2.5rem; opacity: 0.95; max-width: 700px; margin-left: auto; margin-right: auto;">
+                Junte-se a milhares de alunos que já estão transformando suas vidas através da educação online
+            </p>
+            
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem;">
+                <a href="pages/registerscreen/index.html" class="btn btn-lg" style="background: white; color: var(--primary-600); font-weight: 700;">
+                    Criar Conta Grátis
+                </a>
+                <a href="pages/cursos/index.html" class="btn btn-lg" style="background: rgba(255,255,255,0.2); color: white; backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.3);">
+                    Explorar Cursos
+                </a>
+            </div>
+
+            <p style="font-size: var(--text-sm); opacity: 0.8;">
+                ✓ Sem cartão de crédito necessário · ✓ Acesso instantâneo · ✓ Cancele quando quiser
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--gray-900); color: white; padding: 3rem 0;">
+        <div class="container">
+            <div class="grid md:grid-cols-3" style="gap: 3rem; margin-bottom: 2rem;">
+                <div>
+                    <h4 style="font-weight: 700; margin-bottom: 1rem; font-size: var(--text-lg);">Aprenda Fácil</h4>
+                    <p style="color: var(--gray-400); font-size: var(--text-sm);">
+                        Democratizando o acesso à educação online com uma plataforma simples, intuitiva e acessível para todos.
+                    </p>
+                </div>
+                <div>
+                    <h4 style="font-weight: 700; margin-bottom: 1rem; font-size: var(--text-lg);">Links Rápidos</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="pages/cursos/index.html" style="color: var(--gray-400); font-size: var(--text-sm);">Cursos</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="pages/noticias/index.html" style="color: var(--gray-400); font-size: var(--text-sm);">Notícias</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="pages/contato/index.html" style="color: var(--gray-400); font-size: var(--text-sm);">Contato</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="pages/perfil/index.html" style="color: var(--gray-400); font-size: var(--text-sm);">Meu Perfil</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-weight: 700; margin-bottom: 1rem; font-size: var(--text-lg);">Suporte</h4>
+                    <p style="color: var(--gray-400); font-size: var(--text-sm); margin-bottom: 0.5rem;">
+                        📧 contato@aprendafacil.com
+                    </p>
+                    <p style="color: var(--gray-400); font-size: var(--text-sm);">
+                        📞 (11) 9999-9999
+                    </p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid var(--gray-800); padding-top: 2rem; text-align: center; color: var(--gray-500); font-size: var(--text-sm);">
+                © 2025 Aprenda Fácil. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Voltar ao Topo -->
+    <button id="topButton" onclick="accessibilityManager.scrollToTop()" aria-label="Voltar ao topo">
+        ↑
+    </button>
+
+    <!-- Modal de Tour (First-Time User Experience) -->
+    <div id="tourModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 2000; align-items: center; justify-content: center; padding: 2rem;">
+        <div style="background: white; border-radius: var(--radius-2xl); max-width: 600px; width: 100%; padding: 3rem; position: relative;">
+            <button onclick="closeTour()" style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 2rem; color: var(--gray-400); cursor: pointer;">×</button>
+            
+            <div id="tourContent">
+                <!-- Conteúdo do tour será inserido aqui -->
+            </div>
+        </div>
+    </div>
+
+    <!-- VLibras -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+
+    <!-- Scripts -->
+    <script src="src/js/acessibilidade.js"></script>
+    <script>
+        // Inicializar gerenciador de acessibilidade
+        const accessibilityManager = new AccessibilityManager();
+
+        // Progressive Disclosure - Toggle de detalhes
+        function toggleDetails(id) {
+            const element = document.getElementById(id);
+            if (element.style.display === 'none') {
+                element.style.display = 'block';
+                element.style.animation = 'slideInUp 0.3s ease-out';
+            } else {
+                element.style.display = 'none';
+            }
+        }
+
+        // Tour Guiado
+        const tourSteps = [
+            {
+                title: '👋 Bem-vindo(a)!',
+                content: 'Preparamos um tour rápido para você conhecer a plataforma. São apenas 3 passos simples!',
+                button: 'Começar Tour'
+            },
+            {
+                title: '🎯 Escolha Seu Nível',
+                content: 'Use os filtros para encontrar cursos do seu nível: Básico (nunca estudou), Intermediário (já tem conhecimento) ou Avançado (especialização).',
+                button: 'Próximo'
+            },
+            {
+                title: '📱 Acesse de Qualquer Lugar',
+                content: 'Nossa plataforma funciona perfeitamente no celular, tablet ou computador. Aprenda onde e quando quiser!',
+                button: 'Próximo'
+            },
+            {
+                title: '🚀 Pronto para Começar!',
+                content: 'Agora você já sabe o básico. Crie sua conta gratuita e comece a aprender hoje mesmo!',
+                button: 'Finalizar'
+            }
+        ];
+
+        let currentTourStep = 0;
+
+        function startTour() {
+            currentTourStep = 0;
+            document.getElementById('tourModal').style.display = 'flex';
+            updateTourContent();
+        }
+
+        function updateTourContent() {
+            const step = tourSteps[currentTourStep];
+            document.getElementById('tourContent').innerHTML = `
+                <div style="text-align: center;">
+                    <h3 style="font-size: var(--text-3xl); font-weight: 700; margin-bottom: 1rem; color: var(--gray-800);">
+                        ${step.title}
+                    </h3>
+                    <p style="font-size: var(--text-lg); color: var(--gray-600); margin-bottom: 2rem;">
+                        ${step.content}
+                    </p>
+                    <div style="display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 2rem;">
+                        ${tourSteps.map((_, i) => `
+                            <div style="width: 40px; height: 4px; background: ${i === currentTourStep ? 'var(--primary-500)' : 'var(--gray-300)'}; border-radius: 2px;"></div>
+                        `).join('')}
+                    </div>
+                    <button onclick="nextTourStep()" class="btn btn-primary btn-lg">
+                        ${step.button}
+                    </button>
+                </div>
+            `;
+        }
+
+        function nextTourStep() {
+            currentTourStep++;
+            if (currentTourStep >= tourSteps.length) {
+                closeTour();
+            } else {
+                updateTourContent();
+            }
+        }
+
+        function closeTour() {
+            document.getElementById('tourModal').style.display = 'none';
+        }
+
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.querySelector('.nav-links').style.display = 
+                document.querySelector('.nav-links').style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Responsive - Mostrar botão mobile em telas pequenas
+        function checkMobile() {
+            if (window.innerWidth < 768) {
+                document.getElementById('mobileMenuBtn').style.display = 'block';
+                document.querySelector('.nav-links').style.display = 'none';
+                document.querySelector('.nav-links').style.flexDirection = 'column';
+                document.querySelector('.nav-links').style.position = 'absolute';
+                document.querySelector('.nav-links').style.top = '100%';
+                document.querySelector('.nav-links').style.left = '0';
+                document.querySelector('.nav-links').style.right = '0';
+                document.querySelector('.nav-links').style.background = 'white';
+                document.querySelector('.nav-links').style.padding = '1rem';
+                document.querySelector('.nav-links').style.boxShadow = 'var(--shadow-lg)';
+            } else {
+                document.getElementById('mobileMenuBtn').style.display = 'none';
+                document.querySelector('.nav-links').style.display = 'flex';
+                document.querySelector('.nav-links').style.position = 'relative';
+                document.querySelector('.nav-links').style.flexDirection = 'row';
+            }
+        }
+
+        window.addEventListener('resize', checkMobile);
+        checkMobile();
+
+        // Animação de background
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes moveBackground {
+                0% { transform: translate(0, 0); }
+                100% { transform: translate(50px, 50px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

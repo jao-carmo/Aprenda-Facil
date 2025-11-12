@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cursos - TecCursos</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="../acessibilidade.js"></script>
+  <link rel="stylesheet" href="../acessibilidade.css">
+</head>
+<body>
+  <!-- Barra de Acessibilidade -->
+  <div class="barra-acessibilidade">
+    <button id="aumentarFonte" title="Aumentar fonte">A +</button>
+    <button id="diminuirFonte" title="Diminuir fonte">A -</button>
+    <button id="fontePadrao" title="Fonte padrão">A</button>
+    <button id="contraste" title="Alto contraste">Contraste</button>
+  </div>
+
+  <!-- Botão Voltar ao Topo -->
+  <button id="topButton" title="Voltar ao topo">↑</button>
+  
+  <header class="header">
+    <a href="../perfil/index.html"><img class="logo" src="frame1.svg" alt="Perfil"></a>
+    <a href=""><img class="menu-icon" src="frame0.svg" alt="Menu"></a>
+  </header>
+
+  <main class="main-content">
+    <h1 class="page-title">Bem-vindo ao TecCursos!</h1>
+    
+    <p class="page-subtitle">
+      Seu ponto de partida para o futuro da tecnologia.<br>
+      Descubra cursos atualizados, práticos e pensados para acelerar sua carreira no universo digital.
+    </p>
+
+    <nav class="navigation-menu">
+      <div class="nav-button">
+        <a href="../noticias/index.html" class="nav-link">Notícias</a>
+      </div>
+      <div class="nav-button active">
+        <span class="nav-link">Cursos</span>
+      </div>
+      <div class="nav-button">
+        <a href="../contato/index.html" class="nav-link">Contato</a>
+      </div>
+    </nav>
+
+    <h2 class="section-title">Cursos Disponíveis:</h2>
+
+    <div class="courses-container">
+      <a href="../curso1/index.html" class="course-link">
+        <div class="course-card">
+          <img class="course-image" src="image0.png" alt="Desenvolvimento Web">
+          <div class="course-info">
+            <h3 class="course-title">Desenvolvimento Web Full Stack</h3>
+            <p class="course-description">
+              Instrutor: João Martins<br>
+              Nível: Intermediário<br>
+              Carga horária: 40 horas
+            </p>
+          </div>
+        </div>
+      </a>
+
+      <a href="../curso2/index.html" class="course-link">
+        <div class="course-card">
+          <img class="course-image" src="image1.png" alt="Inteligência Artificial">
+          <div class="course-info">
+            <h3 class="course-title">Inteligência Artificial com Python</h3>
+            <p class="course-description">
+              Instrutora: Ana Ribeiro<br>
+              Nível: Avançado<br>
+              Carga horária: 60 horas
+            </p>
+          </div>
+        </div>
+      </a>
+
+      <a href="../curso3/index.html" class="course-link">
+        <div class="course-card">
+          <img class="course-image" src="image2.png" alt="UI/UX Design">
+          <div class="course-info">
+            <h3 class="course-title">UI/UX Design para Iniciantes</h3>
+            <p class="course-description">
+              Instrutor: Lucas Almeida<br>
+              Nível: Iniciante<br>
+              Carga horária: 25 horas
+            </p>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="more-courses">
+      <button class="more-button">Ver mais cursos</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-text">
+      © 2025 TecCursos - Todos os direitos reservados.<br>
+      ✉ contato@teccursos.com
+    </p>
+  </footer>
+
+  <!-- Widget VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="acessibilidade.js"></script>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    // Inicializa VLibras
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+    
+    // Controle do botão Libras
+    document.getElementById('librasButton').addEventListener('click', function() {
+      const vwAccessButton = document.querySelector('[vw-access-button]');
+      if (vwAccessButton) {
+        vwAccessButton.click();
+      }
+    });
+  </script>
+</body>
+</html>

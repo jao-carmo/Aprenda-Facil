@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inteligência Artificial com Python - TecCursos</title>
+  <link rel="stylesheet" href="./tela3.css">
+  <link rel="stylesheet" href="../acessibilidade.css">
+  <script src="../acessibilidade.js"></script>
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="header">
+      <a href="index.html"><img class="logo" src="logo-20.png" alt="TecCursos Logo"></a>
+      <a href="javascript:history.back()" class="voltar-button">← Voltar</a>
+    </header>
+
+    <main class="main-content">
+      <section class="curso-banner">
+        <img class="curso-imagem" src="image0.png" alt="Inteligência Artificial">
+         <div class="barra-acessibilidade">
+    <button id="aumentarFonte" title="Aumentar fonte">A +</button>
+    <button id="diminuirFonte" title="Diminuir fonte">A -</button>
+    <button id="fontePadrao" title="Fonte padrão">A</button>
+    <button id="contraste" title="Alto contraste">Contraste</button>
+  </div>
+
+  <!-- Botão Voltar ao Topo -->
+  <button id="topButton" title="Voltar ao topo">↑</button>
+        <h1 class="curso-titulo">Inteligência Artificial com Python</h1>
+        <p class="curso-subtitulo">Explore redes neurais, machine learning e automações</p>
+      </section>
+
+      <section class="curso-info">
+        <div class="info-column">
+          <h2 class="info-title">Informações do Curso:</h2>
+          <ul class="info-list">
+            <li>👨‍🏫 Instrutor: Ana Ribeiro</li>
+            <li>🔥 Nível: Avançado</li>
+            <li>⏱️ Duração: 60 horas</li>
+          </ul>
+
+          <h2 class="info-title">O que você vai aprender:</h2>
+          <ul class="info-list">
+            <li>✅ Python para ciência de dados</li>
+            <li>✅ Machine learning com scikit-learn</li>
+            <li>✅ Redes neurais com TensorFlow</li>
+            <li>✅ Análise de dados e projetos reais</li>
+          </ul>
+        </div>
+
+        <div class="info-column">
+          <h2 class="info-title">Pré-requisitos:</h2>
+          <ul class="info-list">
+            <li>✔️ Conhecimentos básicos em Python</li>
+            <li>✔️ Noções de estatística</li>
+          </ul>
+
+          <h2 class="info-title">Conteúdo Programático:</h2>
+          <ul class="info-list">
+            <li>Módulo 1 – Fundamentos de IA</li>
+            <li>Módulo 2 – Python aplicado à IA</li>
+            <li>Módulo 3 – Aprendizado supervisionado</li>
+            <li>Módulo 4 – Redes neurais com TensorFlow</li>
+            <li>Módulo 5 – Projeto prático com IA</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="instrutor-section">
+        <h2 class="info-title">Sobre o Instrutor:</h2>
+        <p class="instrutor-descricao">
+          Ana Ribeiro é cientista de dados e engenheira de IA com ampla experiência em
+          automações e desenvolvimento de modelos inteligentes.
+        </p>
+      </section>
+
+      <div class="matricula-container">
+        <button class="matricula-button">Matricule-se agora</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-text">
+        © 2025 TecCursos - Todos os direitos reservados.<br>
+        ✉ contato@teccursos.com
+      </p>
+    </footer>
+  </div>
+    <!-- Widget VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="acessibilidade.js"></script>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    // Inicializa VLibras
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+    
+    // Controle do botão Libras
+    document.getElementById('librasButton').addEventListener('click', function() {
+      const vwAccessButton = document.querySelector('[vw-access-button]');
+      if (vwAccessButton) {
+        vwAccessButton.click();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+========================================
+DESIGN PATTERNS IMPLEMENTADOS NO PROJETO
+Aprenda Fácil - Plataforma de Cursos Online
+========================================
+
+Este documento lista todos os Design Patterns (Padrões de Design) implementados no projeto,
+conforme os requisitos da disciplina de Interação Humano-Computador.
+
+Total de Patterns: 4
+
+========================================
+1. DASHBOARD PATTERN
+========================================
+
+Descrição:
+O Dashboard Pattern organiza informações relevantes do usuário em um painel central,
+fornecendo uma visão geral rápida de atividades, progresso e recomendações.
+
+Localização:
+- Arquivo: pages/perfil/index.html
+- Seção: Dashboard do Perfil do Usuário
+
+Componentes Implementados:
+✓ Cards de cursos matriculados (Web Development, UX Design, AI Fundamentals)
+✓ Seção de conquistas/badges com progresso
+✓ Gráfico de meta semanal (progresso de estudos)
+✓ Recomendações personalizadas de cursos
+✓ Estatísticas gerais (cursos concluídos, horas de estudo, certificados)
+
+Benefícios UX:
+- Visão centralizada de toda atividade do usuário
+- Motivação através de conquistas e progresso visual
+- Acesso rápido aos cursos em andamento
+- Recomendações contextuais
+
+========================================
+2. CARD LAYOUT PATTERN
+========================================
+
+Descrição:
+O Card Pattern organiza conteúdo em containers visuais independentes, facilitando
+o escaneamento e a navegação. Cada card é uma unidade autônoma de informação.
+
+Localização:
+- Arquivo: pages/cursos/index.html (listagem de cursos)
+- Arquivo: pages/perfil/index.html (cursos do usuário)
+- Arquivo: pages/noticias/index.html (cards de notícias)
+- Arquivo: index.html (seção de cursos em destaque)
+
+Componentes Implementados:
+✓ Cards de cursos com imagem, título, descrição, instrutor, nível e duração
+✓ Cards de notícias com thumbnail, categoria, data e resumo
+✓ Cards de estatísticas no perfil
+✓ Hover effects e animações de interação
+✓ Skeleton loading durante carregamento
+
+Benefícios UX:
+- Informação organizada e fácil de escanear
+- Hierarquia visual clara
+- Interatividade responsiva
+- Reutilizável em múltiplos contextos
+
+========================================
+3. MODAL/DIALOG PATTERN
+========================================
+
+Descrição:
+O Modal Pattern exibe conteúdo ou solicita ação do usuário sem sair da página atual.
+Mantém o contexto enquanto foca a atenção em uma tarefa específica.
+
+Localização:
+- Arquivo: pages/cursos/index.html
+- Componente: Modal de Confirmação de Logout
+
+Componentes Implementados:
+✓ Overlay com backdrop blur
+✓ Mensagem clara de confirmação
+✓ Botões de ação (Cancelar / Sim, Sair)
+✓ Animações de entrada/saída (fadeIn + slideUp)
+✓ Fechar com ESC ou clique fora
+✓ Bloqueio de scroll do body enquanto aberto
+
+Benefícios UX:
+- Previne ações acidentais (logout não intencional)
+- Mantém usuário no contexto da página
+- Feedback visual claro da ação
+- Acessibilidade (teclado + mouse)
+
+========================================
+4. CAPTCHA PATTERN
+========================================
+
+Descrição:
+O CAPTCHA Pattern implementa verificação de segurança para diferenciar usuários
+humanos de bots, protegendo o sistema contra automação maliciosa.
+
+Localização:
+- Arquivo: pages/registerscreen/index.html
+- Arquivo: pages/loginscreen/index.html
+- Script: src/js/captcha.js
+
+Componentes Implementados:
+✓ Geração aleatória de código alfanumérico
+✓ Campo de input para verificação
+✓ Botão de regeneração do código
+✓ Validação em tempo real
+✓ Feedback visual de sucesso/erro
+✓ Integração com formulários de registro e login
+
+Benefícios UX:
+- Segurança contra bots e automação
+- Regeneração fácil se código ilegível
+- Feedback imediato de validação
+- Design integrado ao visual do site
+
+========================================
+OUTROS PATTERNS AUXILIARES
+========================================
+
+Além dos 4 patterns principais, o projeto também implementa:
+
+- Breadcrumb Pattern: Navegação hierárquica (Home > Cursos > Detalhes)
+- Tabs Pattern: Organização de conteúdo nas páginas de curso
+- Progressive Disclosure: Expandir/colapsar detalhes
+- Skeleton Loading: Feedback visual durante carregamento
+- Autocomplete Pattern: Sugestões de busca em tempo real
+
+========================================
+CONCLUSÃO
+========================================
+
+Todos os Design Patterns foram implementados seguindo princípios de usabilidade,
+acessibilidade e consistência visual. Cada pattern foi escolhido estrategicamente
+para resolver problemas específicos de interação e melhorar a experiência do usuário.
+
+Data de Documentação: Novembro 2025
+Disciplina: Interação Humano-Computador

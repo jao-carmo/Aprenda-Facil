@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notícias - Aprenda Fácil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../src/css/design-system.css">
+    <link rel="stylesheet" href="../../src/css/acessibilidade.css">
+    <style>
+        body {
+            background: var(--gray-50);
+        }
+
+        .news-hero {
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--secondary-500) 100%);
+            color: white;
+            padding: var(--space-12) 0;
+            text-align: center;
+        }
+
+        .filter-chips {
+            display: flex;
+            gap: var(--space-3);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-8);
+            justify-content: center;
+        }
+
+        .filter-chip {
+            padding: var(--space-3) var(--space-5);
+            border: 2px solid var(--gray-300);
+            border-radius: var(--radius-full);
+            background: white;
+            color: var(--gray-700);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .filter-chip:hover {
+            border-color: var(--primary-500);
+            color: var(--primary-600);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-chip.active {
+            background: var(--primary-500);
+            color: white;
+            border-color: var(--primary-500);
+        }
+
+        .news-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-400), var(--secondary-400));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .news-content {
+            padding: var(--space-6);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-meta {
+            display: flex;
+            gap: var(--space-4);
+            align-items: center;
+            font-size: var(--text-sm);
+            color: var(--gray-600);
+            margin-bottom: var(--space-3);
+        }
+
+        .news-title {
+            font-size: var(--text-xl);
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: var(--space-3);
+            line-height: 1.4;
+        }
+
+        .news-excerpt {
+            color: var(--gray-600);
+            line-height: 1.6;
+            margin-bottom: var(--space-4);
+            flex: 1;
+        }
+
+        .featured-news {
+            background: white;
+            border-radius: var(--radius-2xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: var(--space-12);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .featured-image {
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+        }
+
+        .featured-content {
+            padding: var(--space-8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .featured-news {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-image {
+                height: 250px;
+            }
+
+            .news-hero {
+                padding: var(--space-8) 0;
+            }
+
+            .filter-chips {
+                justify-content: flex-start;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: var(--space-2);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Widget de Acessibilidade -->
+     <div class="accessibility-widget">
+        <button class="accessibility-toggle" aria-label="Abrir menu de acessibilidade" style="font-size: 2rem;">
+            ♿
+        </button>
+        
+        <div class="accessibility-menu">
+            <h3>Acessibilidade</h3>
+            <button onclick="accessibilityManager.increaseFont()" aria-label="Aumentar fonte">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg>
+                Aumentar Fonte
+            </button>
+            <button onclick="accessibilityManager.decreaseFont()" aria-label="Diminuir fonte">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg>
+                Diminuir Fonte
+            </button>
+            <button onclick="accessibilityManager.resetFont()" aria-label="Restaurar fonte">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+                Fonte Padrão
+            </button>
+            <button onclick="accessibilityManager.toggleHighContrast()" aria-label="Alto contraste">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93s3.05-7.44 7-7.93v15.86zm2-15.86c1.03.13 2 .45 2.87.93H13v-.93zM13 7h5.24c.25.31.48.65.68 1H13V7zm0 3h6.74c.08.33.15.66.19 1H13v-1zm0 9.93V19h2.87c-.87.48-1.84.8-2.87.93zM18.24 17H13v-1h5.92c-.2.35-.43.69-.68 1zm1.5-3H13v-1h6.93c-.04.34-.11.67-.19 1z"/></svg>
+                Alto Contraste
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="news-hero">
+        <div class="container">
+            <!-- Breadcrumbs e Botão Voltar -->
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4);">
+                <a href="../cursos/index.html" class="btn btn-ghost" style="background: rgba(255,255,255,0.2); color: white; backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.3);">
+                    ← Voltar aos Cursos
+                </a>
+                <div class="breadcrumbs" style="color: rgba(255,255,255,0.9);">
+                    <a href="../../index.html" style="color: white;">Início</a>
+                    <span class="breadcrumbs-separator">›</span>
+                    <span>Notícias</span>
+                </div>
+            </div>
+
+            <h1 style="font-family: var(--font-display); font-size: var(--text-5xl); font-weight: 800; margin-bottom: var(--space-4);">
+                Notícias
+            </h1>
+            <p style="font-size: var(--text-xl); opacity: 0.95; max-width: 600px; margin: 0 auto;">
+                Fique por dentro das novidades do mundo da tecnologia e educação
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: var(--space-12) 0;">
+        <!-- Filter Chips -->
+        <div class="filter-chips">
+            <button class="filter-chip active" data-category="todas" onclick="filterNews('todas')">
+                🌐 Todas
+            </button>
+            <button class="filter-chip" data-category="tecnologia" onclick="filterNews('tecnologia')">
+                💻 Tecnologia
+            </button>
+            <button class="filter-chip" data-category="educacao" onclick="filterNews('educacao')">
+                📚 Educação
+            </button>
+            <button class="filter-chip" data-category="ia" onclick="filterNews('ia')">
+                🤖 Inteligência Artificial
+            </button>
+            <button class="filter-chip" data-category="design" onclick="filterNews('design')">
+                🎨 Design
+            </button>
+            <button class="filter-chip" data-category="carreira" onclick="filterNews('carreira')">
+                💼 Carreira
+            </button>
+        </div>
+
+        <!-- Featured News -->
+        <div class="featured-news">
+            <div class="featured-image">🚀</div>
+            <div class="featured-content">
+                <div class="badge badge-warning" style="align-self: flex-start; margin-bottom: var(--space-3);">
+                    ⭐ Destaque
+                </div>
+                <h2 style="font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 800; margin-bottom: var(--space-4); color: var(--gray-800);">
+                    Novos Cursos de IA Chegando em Breve!
+                </h2>
+                <div style="display: flex; gap: var(--space-4); margin-bottom: var(--space-4); font-size: var(--text-sm); color: var(--gray-600);">
+                    <span>📅 05 de Outubro, 2025</span>
+                    <span>👤 Equipe Aprenda Fácil</span>
+                    <span>⏱️ 5 min</span>
+                </div>
+                <p style="color: var(--gray-600); line-height: 1.8; margin-bottom: var(--space-6);">
+                    Estamos preparando uma série de cursos inovadores sobre Inteligência Artificial, Machine Learning e Deep Learning. Aprenda com os melhores profissionais do mercado e prepare-se para o futuro!
+                </p>
+                <a href="#" class="btn btn-primary">Leia Mais →</a>
+            </div>
+        </div>
+
+        <!-- News Grid -->
+        <div id="newsGrid" class="grid md:grid-cols-3" style="gap: var(--space-6);">
+            <!-- Skeleton Loading (será substituído por JavaScript) -->
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+        </div>
+
+        <!-- Empty State (oculto inicialmente) -->
+        <div id="emptyState" style="display: none; text-align: center; padding: var(--space-12) 0;">
+            <div style="font-size: 5rem; margin-bottom: var(--space-4);">🔍</div>
+            <h3 style="font-size: var(--text-2xl); font-weight: 700; color: var(--gray-800); margin-bottom: var(--space-2);">
+                Nenhuma notícia encontrada
+            </h3>
+            <p style="color: var(--gray-600);">
+                Tente selecionar outra categoria
+            </p>
+        </div>
+
+        <!-- Load More Button -->
+        <div id="loadMoreContainer" style="text-align: center; margin-top: var(--space-12); display: none;">
+            <button class="btn btn-lg btn-ghost" onclick="loadMoreNews()">
+                Carregar Mais Notícias
+            </button>
+        </div>
+    </main>
+
+    <!-- Botão Voltar ao Topo -->
+    <button id="topButton" onclick="accessibilityManager.scrollToTop()" aria-label="Voltar ao topo">↑</button>
+
+    <!-- VLibras -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+
+    <!-- Scripts -->
+    <script src="../../src/js/acessibilidade.js"></script>
+    <script>
+        const accessibilityManager = new AccessibilityManager();
+
+        // News Database
+        const newsData = [
+            {
+                id: 1,
+                title: 'Python se Consolida como Linguagem Mais Popular de 2025',
+                excerpt: 'Segundo pesquisa recente, Python ultrapassou todas as outras linguagens em popularidade, especialmente em áreas de IA e Data Science.',
+                category: 'tecnologia',
+                date: '08 de Outubro, 2025',
+                author: 'João Silva',
+                readTime: '4 min',
+                icon: '🐍'
+            },
+            {
+                id: 2,
+                title: 'Como a Educação Online Transformou o Aprendizado',
+                excerpt: 'Plataformas de ensino online cresceram 300% nos últimos anos, democratizando o acesso ao conhecimento de qualidade.',
+                category: 'educacao',
+                date: '07 de Outubro, 2025',
+                author: 'Maria Santos',
+                readTime: '6 min',
+                icon: '📚'
+            },
+            {
+                id: 3,
+                title: 'ChatGPT-5 é Anunciado com Capacidades Revolucionárias',
+                excerpt: 'A OpenAI anuncia a nova versão do ChatGPT com melhorias significativas em raciocínio lógico e compreensão contextual.',
+                category: 'ia',
+                date: '06 de Outubro, 2025',
+                author: 'Carlos Tech',
+                readTime: '5 min',
+                icon: '🤖'
+            },
+            {
+                id: 4,
+                title: 'Tendências de UI/UX para 2026: O que Esperar',
+                excerpt: 'Design minimalista, modo escuro avançado e micro-interações são algumas das principais tendências para o próximo ano.',
+                category: 'design',
+                date: '05 de Outubro, 2025',
+                author: 'Laura Design',
+                readTime: '7 min',
+                icon: '🎨'
+            },
+            {
+                id: 5,
+                title: '5 Dicas para Conseguir seu Primeiro Emprego em Tech',
+                excerpt: 'Construa um portfólio sólido, pratique em projetos reais e networking são essenciais para iniciar sua carreira em tecnologia.',
+                category: 'carreira',
+                date: '04 de Outubro, 2025',
+                author: 'Pedro Carreira',
+                readTime: '8 min',
+                icon: '💼'
+            },
+            {
+                id: 6,
+                title: 'Machine Learning: Guia Completo para Iniciantes',
+                excerpt: 'Entenda os conceitos fundamentais de ML, desde algoritmos básicos até redes neurais, de forma simples e prática.',
+                category: 'ia',
+                date: '03 de Outubro, 2025',
+                author: 'Ana IA',
+                readTime: '10 min',
+                icon: '🧠'
+            },
+            {
+                id: 7,
+                title: 'React 19: Novidades e Recursos que Você Precisa Conhecer',
+                excerpt: 'A nova versão do React traz melhorias de performance, Server Components e muito mais. Veja todas as novidades!',
+                category: 'tecnologia',
+                date: '02 de Outubro, 2025',
+                author: 'Thiago Dev',
+                readTime: '6 min',
+                icon: '⚛️'
+            },
+            {
+                id: 8,
+                title: 'Certificações em TI: Vale a Pena Investir?',
+                excerpt: 'Descubra quais certificações realmente fazem diferença no currículo e como elas podem impulsionar sua carreira.',
+                category: 'carreira',
+                date: '01 de Outubro, 2025',
+                author: 'Beatriz RH',
+                readTime: '5 min',
+                icon: '🎓'
+            },
+            {
+                id: 9,
+                title: 'Acessibilidade Digital: Por que é Importante?',
+                excerpt: 'Criar produtos acessíveis não é apenas uma questão legal, mas também uma oportunidade de alcançar mais usuários.',
+                category: 'design',
+                date: '30 de Setembro, 2025',
+                author: 'Camila UX',
+                readTime: '7 min',
+                icon: '♿'
+            },
+            {
+                id: 10,
+                title: 'Como Estudar Programação de Forma Eficiente',
+                excerpt: 'Técnicas comprovadas de aprendizado, gestão de tempo e prática deliberada para acelerar seus estudos.',
+                category: 'educacao',
+                date: '29 de Setembro, 2025',
+                author: 'Ricardo Prof',
+                readTime: '9 min',
+                icon: '💡'
+            },
+            {
+                id: 11,
+                title: 'IA Generativa: Como Usar no Seu Dia a Dia',
+                excerpt: 'Ferramentas de IA que podem aumentar sua produtividade em tarefas cotidianas, desde emails até apresentações.',
+                category: 'ia',
+                date: '28 de Setembro, 2025',
+                author: 'Julia Tech',
+                readTime: '6 min',
+                icon: '✨'
+            },
+            {
+                id: 12,
+                title: 'Git e GitHub: Guia Prático para Iniciantes',
+                excerpt: 'Aprenda a versionar seu código, colaborar com outros desenvolvedores e gerenciar projetos com Git.',
+                category: 'tecnologia',
+                date: '27 de Setembro, 2025',
+                author: 'Felipe Dev',
+                readTime: '8 min',
+                icon: '🔧'
+            }
+        ];
+
+        let currentCategory = 'todas';
+        let displayedNews = 6;
+
+        // Render News
+        function renderNews() {
+            const grid = document.getElementById('newsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const loadMoreContainer = document.getElementById('loadMoreContainer');
+            
+            // Filter news by category
+            const filteredNews = currentCategory === 'todas' 
+                ? newsData 
+                : newsData.filter(news => news.category === currentCategory);
+
+            // Check if there are news to display
+            if (filteredNews.length === 0) {
+                grid.style.display = 'none';
+                emptyState.style.display = 'block';
+                loadMoreContainer.style.display = 'none';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            grid.style.display = 'grid';
+
+            // Get news to display
+            const newsToDisplay = filteredNews.slice(0, displayedNews);
+
+            // Render news cards
+            grid.innerHTML = newsToDisplay.map(news => `
+                <article class="news-card" data-category="${news.category}">
+                    <div class="news-image">${news.icon}</div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span>📅 ${news.date}</span>
+                            <span>⏱️ ${news.readTime}</span>
+                        </div>
+                        <h3 class="news-title">${news.title}</h3>
+                        <p class="news-excerpt">${news.excerpt}</p>
+                        <a href="#" class="btn btn-ghost" style="align-self: flex-start;">
+                            Ler mais →
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+
+            // Show/hide load more button
+            if (filteredNews.length > displayedNews) {
+                loadMoreContainer.style.display = 'block';
+            } else {
+                loadMoreContainer.style.display = 'none';
+            }
+        }
+
+        // Filter News
+        function filterNews(category) {
+            currentCategory = category;
+            displayedNews = 6;
+
+            // Update active chip
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            document.querySelector(`[data-category="${category}"]`).classList.add('active');
+
+            // Render filtered news
+            renderNews();
+        }
+
+        // Load More News
+        function loadMoreNews() {
+            displayedNews += 6;
+            renderNews();
+        }
+
+        // Initial render with loading simulation
+        setTimeout(() => {
+            renderNews();
+        }, 500);
+    </script>
+</body>
+</html>

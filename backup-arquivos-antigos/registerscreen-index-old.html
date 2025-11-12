@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro - TecCursos</title>
+  <link rel="stylesheet" href="./register.css">
+  <script src="../acessibilidade.js"></script>
+  <link rel="stylesheet" href="../acessibilidade.css">
+  <style>
+    a, button, input, select, h1, h2, h3, h4, h5, * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: none;
+      text-decoration: none;
+      background: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    menu, ol, ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+  
+</head>
+
+<body>
+  <div class="register-container">
+    <div class="register-header">
+      <img class="logo" src="logo-30.png" alt="TecCursos Logo">
+      <h1 class="welcome-message">Crie sua conta gratuitamente</h1>
+    </div>
+    <!-- Barra de Acessibilidade -->
+  <div class="barra-acessibilidade">
+    <button id="aumentarFonte" title="Aumentar fonte">A +</button>
+    <button id="diminuirFonte" title="Diminuir fonte">A -</button>
+    <button id="fontePadrao" title="Fonte padrão">A</button>
+    <button id="contraste" title="Alto contraste">Contraste</button>
+  </div>
+
+  <!-- Botão Voltar ao Topo -->
+  <button id="topButton" title="Voltar ao topo">↑</button>
+    <form class="register-form">
+      <h2 class="form-title">Cadastro</h2>
+      
+      
+      <div class="form-group">
+        <label for="fullname" class="input-label">Nome Completo</label>
+        <input type="text" id="fullname" class="form-input" placeholder="Digite seu nome completo">
+      </div>
+      
+      <div class="form-group">
+        <label for="email" class="input-label">E-mail</label>
+        <input type="email" id="email" class="form-input" placeholder="Digite seu e-mail">
+      </div>
+      
+      <div class="form-group">
+        <label for="password" class="input-label">Senha</label>
+        <input type="password" id="password" class="form-input" placeholder="Crie uma senha">
+      </div>
+      
+      <div class="form-group">
+        <label for="confirm-password" class="input-label">Confirmar Senha</label>
+        <input type="password" id="confirm-password" class="form-input" placeholder="Confirme sua senha">
+      </div>
+      
+      <div class="terms-checkbox">
+        <input type="checkbox" id="terms" class="terms-input">
+        <label for="terms" class="terms-label">Aceito os termos de uso</label>
+      </div>
+      
+      <button type="button" class="register-button">Criar conta</button>
+    </form>
+
+    <div class="login-section">
+      <p class="login-text">Já tem uma conta?</p>
+      <a href="../loginscreen/index.html" class="login-link">Fazer login</a>
+    </div>
+  </div>
+    <!-- Widget VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="acessibilidade.js"></script>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    // Inicializa VLibras
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+    
+    // Controle do botão Libras
+    document.getElementById('librasButton').addEventListener('click', function() {
+      const vwAccessButton = document.querySelector('[vw-access-button]');
+      if (vwAccessButton) {
+        vwAccessButton.click();
+      }
+    });
+  </script>
+</body>
+</html>

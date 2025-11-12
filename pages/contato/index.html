@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Aprenda Fácil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../src/css/design-system.css">
+    <link rel="stylesheet" href="../../src/css/acessibilidade.css">
+    <style>
+        body {
+            background: var(--gray-50);
+        }
+
+        .contact-hero {
+            background: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
+            color: white;
+            padding: var(--space-12) 0;
+            text-align: center;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-8);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: var(--space-5);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: var(--space-2);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: var(--space-4);
+            border: 2px solid var(--gray-300);
+            border-radius: var(--radius-lg);
+            font-size: var(--text-base);
+            font-family: var(--font-base);
+            transition: all var(--transition-base);
+            background: white;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-input.error,
+        .form-textarea.error {
+            border-color: var(--error-500);
+        }
+
+        .form-input.success,
+        .form-textarea.success {
+            border-color: var(--success-500);
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .error-message {
+            color: var(--error-500);
+            font-size: var(--text-sm);
+            margin-top: var(--space-2);
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            background: var(--success-50);
+            border: 2px solid var(--success-500);
+            color: var(--success-700);
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-6);
+            display: none;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .success-message.show {
+            display: flex;
+        }
+
+        .contact-info-card {
+            background: white;
+            padding: var(--space-6);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--space-6);
+            display: flex;
+            gap: var(--space-4);
+            align-items: start;
+            transition: all var(--transition-base);
+        }
+
+        .contact-info-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .faq-item {
+            background: white;
+            padding: var(--space-5);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-4);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .faq-question {
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: var(--space-2);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .faq-answer {
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 968px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-hero {
+                padding: var(--space-8) 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Widget de Acessibilidade -->
+     <div class="accessibility-widget">
+        <button class="accessibility-toggle" aria-label="Abrir menu de acessibilidade" style="font-size: 2rem;">
+            ♿
+        </button>
+        
+        <div class="accessibility-menu">
+            <h3>Acessibilidade</h3>
+            <button onclick="accessibilityManager.increaseFont()" aria-label="Aumentar fonte">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg>
+                Aumentar Fonte
+            </button>
+            <button onclick="accessibilityManager.decreaseFont()" aria-label="Diminuir fonte">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg>
+                Diminuir Fonte
+            </button>
+            <button onclick="accessibilityManager.resetFont()" aria-label="Restaurar fonte">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+                Fonte Padrão
+            </button>
+            <button onclick="accessibilityManager.toggleHighContrast()" aria-label="Alto contraste">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93s3.05-7.44 7-7.93v15.86zm2-15.86c1.03.13 2 .45 2.87.93H13v-.93zM13 7h5.24c.25.31.48.65.68 1H13V7zm0 3h6.74c.08.33.15.66.19 1H13v-1zm0 9.93V19h2.87c-.87.48-1.84.8-2.87.93zM18.24 17H13v-1h5.92c-.2.35-.43.69-.68 1zm1.5-3H13v-1h6.93c-.04.34-.11.67-.19 1z"/></svg>
+                Alto Contraste
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <!-- Breadcrumbs e Botão Voltar -->
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4);">
+                <a href="../cursos/index.html" class="btn btn-ghost" style="background: rgba(255,255,255,0.2); color: white; backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.3);">
+                    ← Voltar aos Cursos
+                </a>
+                <div class="breadcrumbs" style="color: rgba(255,255,255,0.9);">
+                    <a href="../../index.html" style="color: white;">Início</a>
+                    <span class="breadcrumbs-separator">›</span>
+                    <span>Contato</span>
+                </div>
+            </div>
+
+            <h1 style="font-family: var(--font-display); font-size: var(--text-5xl); font-weight: 800; margin-bottom: var(--space-4);">
+                Entre em Contato
+            </h1>
+            <p style="font-size: var(--text-xl); opacity: 0.95; max-width: 600px; margin: 0 auto;">
+                Estamos aqui para ajudar! Envie sua mensagem e responderemos em breve
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: var(--space-12) 0;">
+        <div class="contact-container">
+            <!-- Contact Form -->
+            <div>
+                <div class="card" style="padding: var(--space-8);">
+                    <h2 style="font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-6); color: var(--gray-800);">
+                        Envie sua Mensagem
+                    </h2>
+
+                    <!-- Success Message -->
+                    <div id="successMessage" class="success-message">
+                        <span style="font-size: 1.5rem;">✓</span>
+                        <div>
+                            <strong>Mensagem enviada com sucesso!</strong>
+                            <p style="margin: 0;">Entraremos em contato em breve.</p>
+                        </div>
+                    </div>
+
+                    <form id="contactForm" onsubmit="handleSubmit(event)">
+                        <!-- Nome -->
+                        <div class="form-group">
+                            <label class="form-label" for="name">Nome Completo *</label>
+                            <input 
+                                type="text" 
+                                id="name" 
+                                class="form-input" 
+                                placeholder="Digite seu nome completo"
+                                required
+                            >
+                            <div class="error-message" id="nameError">Por favor, digite seu nome completo</div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label class="form-label" for="email">E-mail *</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                class="form-input" 
+                                placeholder="seu@email.com"
+                                required
+                            >
+                            <div class="error-message" id="emailError">Por favor, digite um e-mail válido</div>
+                        </div>
+
+                        <!-- Telefone -->
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Telefone</label>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                class="form-input" 
+                                placeholder="(00) 00000-0000"
+                            >
+                        </div>
+
+                        <!-- Assunto -->
+                        <div class="form-group">
+                            <label class="form-label" for="subject">Assunto *</label>
+                            <select id="subject" class="form-input" required>
+                                <option value="">Selecione um assunto</option>
+                                <option value="duvida">Dúvida sobre curso</option>
+                                <option value="tecnico">Suporte técnico</option>
+                                <option value="sugestao">Sugestão</option>
+                                <option value="parceria">Parceria</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                            <div class="error-message" id="subjectError">Por favor, selecione um assunto</div>
+                        </div>
+
+                        <!-- Mensagem -->
+                        <div class="form-group">
+                            <label class="form-label" for="message">Mensagem *</label>
+                            <textarea 
+                                id="message" 
+                                class="form-textarea" 
+                                placeholder="Digite sua mensagem aqui..."
+                                required
+                            ></textarea>
+                            <div class="error-message" id="messageError">Por favor, digite sua mensagem</div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                            Enviar Mensagem 📨
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Contact Info & FAQ -->
+            <div>
+                <!-- Contact Info -->
+                <h3 style="font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-6); color: var(--gray-800);">
+                    Outras Formas de Contato
+                </h3>
+
+                <div class="contact-info-card">
+                    <div class="contact-icon">📧</div>
+                    <div>
+                        <h4 style="font-weight: 700; margin-bottom: var(--space-1); color: var(--gray-800);">E-mail</h4>
+                        <p style="color: var(--gray-600); margin: 0;">contato@aprendafacil.com.br</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="contact-icon">📱</div>
+                    <div>
+                        <h4 style="font-weight: 700; margin-bottom: var(--space-1); color: var(--gray-800);">WhatsApp</h4>
+                        <p style="color: var(--gray-600); margin: 0;">(11) 98765-4321</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="contact-icon">⏰</div>
+                    <div>
+                        <h4 style="font-weight: 700; margin-bottom: var(--space-1); color: var(--gray-800);">Horário de Atendimento</h4>
+                        <p style="color: var(--gray-600); margin: 0;">Segunda a Sexta: 9h às 18h</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="contact-icon">🌐</div>
+                    <div>
+                        <h4 style="font-weight: 700; margin-bottom: var(--space-1); color: var(--gray-800);">Redes Sociais</h4>
+                        <div style="display: flex; gap: var(--space-3); margin-top: var(--space-2);">
+                            <a href="#" style="font-size: 1.5rem;">📘</a>
+                            <a href="#" style="font-size: 1.5rem;">📷</a>
+                            <a href="#" style="font-size: 1.5rem;">🐦</a>
+                            <a href="#" style="font-size: 1.5rem;">💼</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ -->
+                <h3 style="font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-6); margin-top: var(--space-10); color: var(--gray-800);">
+                    Perguntas Frequentes
+                </h3>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>❓</span>
+                        <span>Como acesso meu curso?</span>
+                    </div>
+                    <p class="faq-answer">
+                        Após a inscrição, você receberá um e-mail com as instruções de acesso. Basta fazer login na plataforma e começar a estudar!
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>❓</span>
+                        <span>Os cursos têm certificado?</span>
+                    </div>
+                    <p class="faq-answer">
+                        Sim! Todos os nossos cursos oferecem certificado de conclusão após finalizar 100% do conteúdo.
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>❓</span>
+                        <span>Posso cancelar minha inscrição?</span>
+                    </div>
+                    <p class="faq-answer">
+                        Sim, oferecemos garantia de 7 dias. Se não ficar satisfeito, devolvemos 100% do seu investimento.
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>❓</span>
+                        <span>Quanto tempo tenho para concluir?</span>
+                    </div>
+                    <p class="faq-answer">
+                        Todos os cursos têm acesso vitalício! Você pode estudar no seu próprio ritmo, sem pressa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Botão Voltar ao Topo -->
+    <button id="topButton" onclick="accessibilityManager.scrollToTop()" aria-label="Voltar ao topo">↑</button>
+
+    <!-- VLibras -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+
+    <!-- Scripts -->
+    <script src="../../src/js/acessibilidade.js"></script>
+    <script>
+        const accessibilityManager = new AccessibilityManager();
+
+        // Form Elements
+        const form = document.getElementById('contactForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const subjectInput = document.getElementById('subject');
+        const messageInput = document.getElementById('message');
+
+        // Real-time Validation
+        nameInput.addEventListener('input', () => validateName());
+        emailInput.addEventListener('input', () => validateEmail());
+        phoneInput.addEventListener('input', () => formatPhone());
+        subjectInput.addEventListener('change', () => validateSubject());
+        messageInput.addEventListener('input', () => validateMessage());
+
+        // Validate Name
+        function validateName() {
+            const value = nameInput.value.trim();
+            const nameError = document.getElementById('nameError');
+            
+            if (value.length < 3) {
+                nameInput.classList.add('error');
+                nameInput.classList.remove('success');
+                nameError.classList.add('show');
+                nameError.textContent = 'O nome deve ter pelo menos 3 caracteres';
+                return false;
+            } else {
+                nameInput.classList.remove('error');
+                nameInput.classList.add('success');
+                nameError.classList.remove('show');
+                return true;
+            }
+        }
+
+        // Validate Email
+        function validateEmail() {
+            const value = emailInput.value.trim();
+            const emailError = document.getElementById('emailError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailRegex.test(value)) {
+                emailInput.classList.add('error');
+                emailInput.classList.remove('success');
+                emailError.classList.add('show');
+                return false;
+            } else {
+                emailInput.classList.remove('error');
+                emailInput.classList.add('success');
+                emailError.classList.remove('show');
+                return true;
+            }
+        }
+
+        // Format Phone
+        function formatPhone() {
+            let value = phoneInput.value.replace(/\D/g, '');
+            
+            if (value.length > 11) {
+                value = value.slice(0, 11);
+            }
+            
+            if (value.length > 6) {
+                value = value.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
+            } else if (value.length > 2) {
+                value = value.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+            } else if (value.length > 0) {
+                value = value.replace(/^(\d*)/, '($1');
+            }
+            
+            phoneInput.value = value;
+        }
+
+        // Validate Subject
+        function validateSubject() {
+            const value = subjectInput.value;
+            const subjectError = document.getElementById('subjectError');
+            
+            if (!value) {
+                subjectInput.classList.add('error');
+                subjectInput.classList.remove('success');
+                subjectError.classList.add('show');
+                return false;
+            } else {
+                subjectInput.classList.remove('error');
+                subjectInput.classList.add('success');
+                subjectError.classList.remove('show');
+                return true;
+            }
+        }
+
+        // Validate Message
+        function validateMessage() {
+            const value = messageInput.value.trim();
+            const messageError = document.getElementById('messageError');
+            
+            if (value.length < 10) {
+                messageInput.classList.add('error');
+                messageInput.classList.remove('success');
+                messageError.classList.add('show');
+                messageError.textContent = 'A mensagem deve ter pelo menos 10 caracteres';
+                return false;
+            } else {
+                messageInput.classList.remove('error');
+                messageInput.classList.add('success');
+                messageError.classList.remove('show');
+                return true;
+            }
+        }
+
+        // Handle Form Submit
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            // Validate all fields
+            const isNameValid = validateName();
+            const isEmailValid = validateEmail();
+            const isSubjectValid = validateSubject();
+            const isMessageValid = validateMessage();
+            
+            if (isNameValid && isEmailValid && isSubjectValid && isMessageValid) {
+                // Show success message
+                const successMessage = document.getElementById('successMessage');
+                successMessage.classList.add('show');
+                
+                // Clear form
+                form.reset();
+                
+                // Remove success classes
+                document.querySelectorAll('.form-input, .form-textarea').forEach(el => {
+                    el.classList.remove('success', 'error');
+                });
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 5000);
+                
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    </script>
+</body>
+</html>

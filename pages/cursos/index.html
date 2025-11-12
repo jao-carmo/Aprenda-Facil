@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos - Aprenda Fácil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../src/css/design-system.css">
+    <link rel="stylesheet" href="../../src/css/acessibilidade.css">
+    <style>
+        body {
+            background: var(--gray-50);
+        }
+
+        .page-header {
+            background: white;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: var(--z-sticky);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-4) var(--space-6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: var(--text-xl);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--secondary-500) 100%);
+            color: white;
+            padding: var(--space-16) 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="2" fill="white" opacity="0.1"/></svg>');
+            animation: moveBackground 20s linear infinite;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: var(--space-2);
+            justify-content: center;
+            margin-top: var(--space-6);
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: var(--space-3) var(--space-6);
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-lg);
+            color: white;
+            font-weight: 600;
+            transition: all var(--transition-base);
+            text-decoration: none;
+        }
+
+        .nav-tab:hover, .nav-tab.active {
+            background: white;
+            color: var(--primary-600);
+            transform: translateY(-2px);
+        }
+
+        .filters-section {
+            background: white;
+            padding: var(--space-6);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--space-8);
+        }
+
+        .filters-grid {
+            display: flex;
+            gap: var(--space-3);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-label {
+            font-weight: 700;
+            color: var(--gray-700);
+            font-size: var(--text-lg);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            padding: var(--space-3) var(--space-4);
+            border: 2px solid var(--gray-300);
+            border-radius: var(--radius-lg);
+            font-size: var(--text-base);
+            transition: all var(--transition-base);
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-container {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        #autocompleteResults {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin-top: 0.5rem;
+            background: white;
+            border: 2px solid var(--primary-500);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+            z-index: 1000;
+            max-height: 400px;
+            overflow-y: auto;
+            animation: slideInDown 0.2s ease-out;
+        }
+
+        #autocompleteResults > div:hover {
+            background: linear-gradient(135deg, var(--primary-50) 0%, var(--primary-100) 100%);
+        }
+
+        #autocompleteResults > div:last-child:hover {
+            background: var(--gray-50);
+        }
+
+        #autocompleteResults::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #autocompleteResults::-webkit-scrollbar-track {
+            background: var(--gray-100);
+            border-radius: var(--radius-lg);
+        }
+
+        #autocompleteResults::-webkit-scrollbar-thumb {
+            background: var(--primary-500);
+            border-radius: var(--radius-lg);
+        }
+
+        .course-stats {
+            display: flex;
+            gap: var(--space-8);
+            justify-content: center;
+            padding: var(--space-8) 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: var(--text-4xl);
+            font-weight: 800;
+            color: var(--primary-600);
+            font-family: var(--font-display);
+        }
+
+        .stat-label {
+            color: var(--gray-600);
+            font-size: var(--text-sm);
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: var(--space-10) 0;
+            }
+
+            .filters-grid {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Widget de Acessibilidade -->
+     <div class="accessibility-widget">
+        <button class="accessibility-toggle" aria-label="Abrir menu de acessibilidade" style="font-size: 2rem;">
+            ♿
+        </button>
+        
+        <div class="accessibility-menu">
+            <h3>Acessibilidade</h3>
+            <button onclick="accessibilityManager.increaseFont()" aria-label="Aumentar fonte">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg>
+                Aumentar Fonte
+            </button>
+            <button onclick="accessibilityManager.decreaseFont()" aria-label="Diminuir fonte">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg>
+                Diminuir Fonte
+            </button>
+            <button onclick="accessibilityManager.resetFont()" aria-label="Restaurar fonte">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+                Fonte Padrão
+            </button>
+            <button onclick="accessibilityManager.toggleHighContrast()" aria-label="Alto contraste">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93s3.05-7.44 7-7.93v15.86zm2-15.86c1.03.13 2 .45 2.87.93H13v-.93zM13 7h5.24c.25.31.48.65.68 1H13V7zm0 3h6.74c.08.33.15.66.19 1H13v-1zm0 9.93V19h2.87c-.87.48-1.84.8-2.87.93zM18.24 17H13v-1h5.92c-.2.35-.43.69-.68 1zm1.5-3H13v-1h6.93c-.04.34-.11.67-.19 1z"/></svg>
+                Alto Contraste
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="page-header">
+        <div class="header-content">
+            <a href="../../index.html" class="logo-link">
+                <div class="logo-icon">A</div>
+                <span style="font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; color: var(--gray-800);">Aprenda Fácil</span>
+            </a>
+            
+            <div style="display: flex; gap: var(--space-4); align-items: center;">
+                <a href="../perfil/index.html" class="btn btn-ghost btn-sm">
+                    Perfil
+                </a>
+                <button onclick="openLogoutModal()" class="btn btn-primary btn-sm">
+                    Sair
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container" style="position: relative; z-index: 1; text-align: center;">
+            <!-- Breadcrumbs -->
+            <div class="breadcrumbs" style="justify-content: center; margin-bottom: var(--space-4); color: rgba(255,255,255,0.9);">
+                <a href="../../index.html" style="color: white;">Início</a>
+                <span class="breadcrumbs-separator">›</span>
+                <span>Cursos</span>
+            </div>
+
+            <h1 style="font-family: var(--font-display); font-size: var(--text-5xl); font-weight: 800; margin-bottom: var(--space-4);">
+                Explore Nossos Cursos
+            </h1>
+            <p style="font-size: var(--text-xl); opacity: 0.95; max-width: 700px; margin: 0 auto;">
+                Cursos organizados por nível de conhecimento. Escolha o que melhor se adapta a você!
+            </p>
+
+            <!-- Navigation Tabs -->
+            <div class="nav-tabs">
+                <a href="../noticias/index.html" class="nav-tab">📰 Notícias</a>
+                <span class="nav-tab active">📚 Cursos</span>
+                <a href="../contato/index.html" class="nav-tab">📞 Contato</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="container">
+        <div class="course-stats">
+            <div class="stat-item">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Cursos Disponíveis</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Alunos Ativos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4.8★</div>
+                <div class="stat-label">Avaliação Média</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-bottom: var(--space-20);">
+        <!-- Filters -->
+        <div class="filters-section">
+            <div class="filters-grid">
+                <span class="filter-label">🔍 Filtrar por:</span>
+                
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="searchBox" 
+                        class="search-box" 
+                        placeholder="Buscar cursos, instrutores..."
+                        oninput="handleSearch()"
+                        autocomplete="off"
+                    />
+                    <div id="autocompleteResults" style="display: none;"></div>
+                </div>
+
+                <button onclick="filterByLevel('todos')" class="btn btn-primary" id="filter-todos">
+                    Todos
+                </button>
+                <button onclick="filterByLevel('basico')" class="btn btn-secondary" id="filter-basico">
+                    🌱 Básico
+                </button>
+                <button onclick="filterByLevel('intermediario')" class="btn btn-secondary" id="filter-intermediario">
+                    📈 Intermediário
+                </button>
+                <button onclick="filterByLevel('avancado')" class="btn btn-secondary" id="filter-avancado">
+                    🏆 Avançado
+                </button>
+            </div>
+        </div>
+
+        <h2 style="font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 700; margin-bottom: var(--space-6); color: var(--gray-800);">
+            Cursos Disponíveis
+        </h2>
+
+        <!-- Courses Grid -->
+        <div id="coursesGrid" class="grid md:grid-cols-3" style="gap: var(--space-6);">
+            <!-- Skeleton Loading -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" style="display: none; text-align: center; padding: var(--space-16);">
+            <div style="font-size: 4rem; margin-bottom: var(--space-4);">🔍</div>
+            <h3 style="font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-2); color: var(--gray-700);">
+                Nenhum curso encontrado
+            </h3>
+            <p style="color: var(--gray-600);">
+                Tente ajustar os filtros ou buscar por outros termos
+            </p>
+        </div>
+    </main>
+
+    <!-- Botão Voltar ao Topo -->
+    <button id="topButton" onclick="accessibilityManager.scrollToTop()" aria-label="Voltar ao topo">↑</button>
+
+    <!-- VLibras -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+
+    <!-- Scripts -->
+    <script src="../../src/js/acessibilidade.js"></script>
+    <script>
+        const accessibilityManager = new AccessibilityManager();
+
+        // Base de dados de cursos
+        const courses = [
+            {
+                id: 1,
+                title: 'Desenvolvimento Web Full Stack',
+                instructor: 'João Martins',
+                level: 'intermediario',
+                hours: 40,
+                rating: 4.8,
+                students: 234,
+                image: 'image0.png',
+                link: '../curso1/index.html',
+                description: 'Aprenda a criar aplicações web completas do zero'
+            },
+            {
+                id: 2,
+                title: 'Inteligência Artificial com Python',
+                instructor: 'Ana Ribeiro',
+                level: 'avancado',
+                hours: 60,
+                rating: 4.9,
+                students: 156,
+                image: 'image1.png',
+                link: '../curso2/index.html',
+                description: 'Domine os fundamentos de IA e Machine Learning'
+            },
+            {
+                id: 3,
+                title: 'UI/UX Design Moderno',
+                instructor: 'Carlos Silva',
+                level: 'basico',
+                hours: 30,
+                rating: 4.7,
+                students: 312,
+                image: 'image2.png',
+                link: '../curso3/index.html',
+                description: 'Crie interfaces incríveis e experiências memoráveis'
+            },
+            {
+                id: 4,
+                title: 'Introdução à Informática',
+                instructor: 'Maria Santos',
+                level: 'basico',
+                hours: 20,
+                rating: 4.9,
+                students: 543,
+                image: 'image0.png',
+                link: '../curso1/index.html',
+                description: 'Aprenda o básico do computador e internet'
+            },
+            {
+                id: 5,
+                title: 'Excel Avançado',
+                instructor: 'Pedro Costa',
+                level: 'intermediario',
+                hours: 35,
+                rating: 4.8,
+                students: 421,
+                image: 'image1.png',
+                link: '../curso2/index.html',
+                description: 'Fórmulas complexas, macros e dashboards'
+            },
+            {
+                id: 6,
+                title: 'Marketing Digital Completo',
+                instructor: 'Julia Alves',
+                level: 'intermediario',
+                hours: 45,
+                rating: 4.6,
+                students: 289,
+                image: 'image2.png',
+                link: '../curso3/index.html',
+                description: 'Estratégias de marketing para redes sociais'
+            },
+            {
+                id: 7,
+                title: 'Programação para Iniciantes',
+                instructor: 'Roberto Lima',
+                level: 'basico',
+                hours: 25,
+                rating: 4.8,
+                students: 612,
+                image: 'image0.png',
+                link: '../curso1/index.html',
+                description: 'Primeiros passos na programação'
+            },
+            {
+                id: 8,
+                title: 'Análise de Dados',
+                instructor: 'Fernanda Souza',
+                level: 'avancado',
+                hours: 50,
+                rating: 4.7,
+                students: 178,
+                image: 'image1.png',
+                link: '../curso2/index.html',
+                description: 'Transforme dados em insights valiosos'
+            },
+            {
+                id: 9,
+                title: 'Fotografia Digital',
+                instructor: 'Lucas Pereira',
+                level: 'basico',
+                hours: 28,
+                rating: 4.9,
+                students: 367,
+                image: 'image2.png',
+                link: '../curso3/index.html',
+                description: 'Capture momentos incríveis com sua câmera'
+            }
+        ];
+
+        let currentFilter = 'todos';
+        let searchTerm = '';
+
+        // Skeleton Loading
+        function showSkeletonLoading() {
+            const grid = document.getElementById('coursesGrid');
+            grid.innerHTML = Array(6).fill('').map(() => `
+                <div class="card">
+                    <div class="skeleton skeleton-image"></div>
+                    <div class="card-body">
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-text"></div>
+                        <div class="skeleton skeleton-text"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Renderizar Cursos
+        function renderCourses(coursesToRender) {
+            const grid = document.getElementById('coursesGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            if (coursesToRender.length === 0) {
+                grid.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+
+            const levelColors = {
+                basico: 'var(--nivel-basico)',
+                intermediario: 'var(--nivel-intermediario)',
+                avancado: 'var(--nivel-avancado)'
+            };
+
+            const levelLabels = {
+                basico: '🌱 Básico',
+                intermediario: '📈 Intermediário',
+                avancado: '🏆 Avançado'
+            };
+
+            grid.innerHTML = coursesToRender.map(course => `
+                <a href="${course.link}" class="card course-card" style="text-decoration: none; color: inherit;">
+                    <div class="course-card-image" style="background: linear-gradient(135deg, var(--primary-500), var(--secondary-500)); display: flex; align-items: center; justify-content: center; height: 200px; position: relative; overflow: hidden;">
+                        <img src="${course.image}" alt="${course.title}" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="course-level-badge" style="position: absolute; top: var(--space-4); right: var(--space-4); background: ${levelColors[course.level]}; color: white; padding: var(--space-2) var(--space-3); border-radius: var(--radius-full); font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; box-shadow: var(--shadow-md);">
+                            ${levelLabels[course.level]}
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 style="font-weight: 700; font-size: var(--text-xl); margin-bottom: var(--space-2); color: var(--gray-800);">
+                            ${course.title}
+                        </h3>
+                        <p style="color: var(--gray-600); margin-bottom: var(--space-3); font-size: var(--text-sm);">
+                            ${course.description}
+                        </p>
+                        <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); font-size: var(--text-sm); color: var(--gray-600);">
+                            <span>👨‍🏫 ${course.instructor}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3);">
+                            <span style="font-size: var(--text-sm); color: var(--gray-500);">⏱️ ${course.hours}h</span>
+                            <span style="font-size: var(--text-sm); color: var(--warning-500); font-weight: 600;">★ ${course.rating}</span>
+                            <span style="font-size: var(--text-sm); color: var(--gray-500);">👥 ${course.students}</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: ${Math.random() * 60 + 20}%"></div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: var(--space-3);" onclick="event.preventDefault(); window.location.href='${course.link}'">
+                            Ver Curso →
+                        </button>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        // Filtrar por Nível
+        function filterByLevel(level) {
+            currentFilter = level;
+            
+            // Atualizar botões
+            document.querySelectorAll('[id^="filter-"]').forEach(btn => {
+                btn.className = 'btn btn-secondary';
+            });
+            document.getElementById('filter-' + level).className = 'btn btn-primary';
+            
+            showSkeletonLoading();
+            
+            setTimeout(() => {
+                filterCourses();
+            }, 500);
+        }
+
+        // Filtrar Cursos
+        function filterCourses() {
+            let filtered = courses;
+
+            // Filtrar por nível
+            if (currentFilter !== 'todos') {
+                filtered = filtered.filter(course => course.level === currentFilter);
+            }
+
+            // Filtrar por busca
+            if (searchTerm) {
+                filtered = filtered.filter(course => 
+                    course.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    course.instructor.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    course.description.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            }
+
+            renderCourses(filtered);
+        }
+
+        // Autocomplete Handler
+        function handleSearch() {
+            const input = document.getElementById('searchBox');
+            const resultsContainer = document.getElementById('autocompleteResults');
+            searchTerm = input.value;
+
+            if (searchTerm.length < 2) {
+                resultsContainer.style.display = 'none';
+                filterCourses();
+                return;
+            }
+
+            // Buscar sugestões
+            const suggestions = [];
+            courses.forEach(course => {
+                if (course.title.toLowerCase().includes(searchTerm.toLowerCase())) {
+                    suggestions.push({ type: 'course', text: course.title, icon: '📚' });
+                }
+                if (course.instructor.toLowerCase().includes(searchTerm.toLowerCase())) {
+                    suggestions.push({ type: 'instructor', text: course.instructor, icon: '👨‍🏫' });
+                }
+            });
+
+            // Remover duplicados
+            const uniqueSuggestions = suggestions.filter((item, index, self) =>
+                index === self.findIndex((t) => t.text === item.text)
+            ).slice(0, 5);
+
+            if (uniqueSuggestions.length > 0) {
+                resultsContainer.innerHTML = uniqueSuggestions.map(suggestion => `
+                    <div onclick="selectSuggestion('${suggestion.text.replace(/'/g, "\\'")}')" style="padding: 1rem 1.25rem; cursor: pointer; transition: all 0.2s; border-bottom: 1px solid var(--gray-100); display: flex; align-items: center; gap: 1rem; font-family: var(--font-primary);">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary-500), var(--secondary-500)); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">
+                            ${suggestion.icon}
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600; color: var(--gray-800); font-size: var(--text-base); margin-bottom: 0.25rem;">${suggestion.text}</div>
+                            <div style="font-size: var(--text-xs); color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.5px;">${suggestion.type === 'course' ? 'Curso' : 'Instrutor'}</div>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--gray-400);">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                `).join('');
+                resultsContainer.innerHTML += `
+                    <div style="padding: 0.75rem 1.25rem; font-size: var(--text-xs); color: var(--gray-500); text-align: center; background: linear-gradient(to bottom, var(--gray-50), white); border-top: 1px solid var(--gray-100); display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+                        </svg>
+                        <span>Pressione Enter para buscar</span>
+                    </div>
+                `;
+                resultsContainer.style.display = 'block';
+            } else {
+                resultsContainer.style.display = 'none';
+            }
+
+            filterCourses();
+        }
+
+        function selectSuggestion(text) {
+            document.getElementById('searchBox').value = text;
+            searchTerm = text;
+            document.getElementById('autocompleteResults').style.display = 'none';
+            filterCourses();
+        }
+
+        // Fechar autocomplete ao clicar fora
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('#searchBox') && !e.target.closest('#autocompleteResults')) {
+                document.getElementById('autocompleteResults').style.display = 'none';
+            }
+        });
+
+        // Search Box (manter compatibilidade)
+        document.getElementById('searchBox').addEventListener('input', (e) => {
+            handleSearch();
+        });
+
+        // Carregar cursos inicialmente
+        showSkeletonLoading();
+        setTimeout(() => {
+            renderCourses(courses);
+        }, 800);
+    </script>
+
+    <!-- Modal de Confirmação de Logout -->
+    <div id="logoutModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 style="margin: 0; font-size: var(--text-2xl); font-weight: 700; color: var(--gray-800);">
+                    Confirmar Saída
+                </h2>
+            </div>
+            
+            <div class="modal-body">
+                <p style="color: var(--gray-600); font-size: var(--text-base); line-height: 1.6;">
+                    Tem certeza que deseja sair da sua conta? Você precisará fazer login novamente para acessar seus cursos.
+                </p>
+            </div>
+            
+            <div class="modal-footer">
+                <button onclick="closeLogoutModal()" class="btn btn-secondary">
+                    Cancelar
+                </button>
+                <a href="../loginscreen/index.html" class="btn btn-danger">
+                    Sim, Sair
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            max-width: 450px;
+            width: 90%;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .modal-header {
+            padding: var(--space-6);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .modal-body {
+            padding: var(--space-6);
+        }
+
+        .modal-footer {
+            padding: var(--space-6);
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            gap: var(--space-3);
+            justify-content: flex-end;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            color: white;
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(220, 38, 38, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+
+    <script>
+        function openLogoutModal() {
+            document.getElementById('logoutModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLogoutModal() {
+            document.getElementById('logoutModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fechar modal ao clicar fora
+        document.getElementById('logoutModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLogoutModal();
+            }
+        });
+
+        // Fechar modal com ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLogoutModal();
+            }
+        });
+    </script>
+</body>
+</html>

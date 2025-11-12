@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil - TecCursos</title>
+  <link rel="stylesheet" href="./perfil.css">
+  <link rel="stylesheet" href="../acessibilidade.css">
+  <script src="../acessibilidade.js"></script>
+  <style>
+    a, button, input, select, h1, h2, h3, h4, h5, * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: none;
+      text-decoration: none;
+      background: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    menu, ol, ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="perfil-container">
+    <!-- Header igual ao da página de cursos -->
+     
+    <header class="rectangle-3">
+      <a style="color: black;" href="javascript:history.back()" class="voltar-button">← Voltar</a>
+      <a class="sair-button" href="../loginscreen/index.html">Sair</a>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="main-content">
+      <!-- Seção de perfil -->
+      <section class="profile-section">
+        <div class="profile-header">
+          <div class="barra-acessibilidade">
+    <button id="aumentarFonte" title="Aumentar fonte">A +</button>
+    <button id="diminuirFonte" title="Diminuir fonte">A -</button>
+    <button id="fontePadrao" title="Fonte padrão">A</button>
+    <button id="contraste" title="Alto contraste">Contraste</button>
+  </div>
+
+  <!-- Botão Voltar ao Topo -->
+  <button id="topButton" title="Voltar ao topo">↑</button>
+          <img class="profile-image" src="frame0.svg" alt="Foto do usuário">
+          <div class="profile-info">
+            <div class="form-group">
+              <label for="nome" class="input-label">Nome do usuário:</label>
+              <input type="text" id="nome" class="form-input" placeholder="Seu nome">
+              <img class="edit-icon" src="frame2.svg" alt="Editar">
+            </div>
+            <div class="form-group">
+              <label for="email" class="input-label">E-mail:</label>
+              <input type="email" id="email" class="form-input" placeholder="seu@email.com">
+              <img class="edit-icon" src="frame2.svg" alt="Editar">
+            </div>
+          </div>
+        </div>
+        <button class="salvar-button">Salvar</button>
+      </section>
+
+      <!-- Seção de cursos em progresso -->
+      <section class="cursos-section">
+        <h2 class="section-title">📚 Meus cursos:</h2>
+        
+        <div class="curso-item">
+          <img class="curso-imagem" src="image0.png" alt="Desenvolvimento Web">
+          <div class="curso-info">
+            <h3 class="curso-titulo">Desenvolvimento Web Full Stack</h3>
+            <p class="curso-progresso">Conclusão: 30%</p>
+            <button class="continuar-button">Continuar</button>
+          </div>
+        </div>
+
+        <div class="curso-item">
+          <img class="curso-imagem" src="image1.png" alt="Inteligência Artificial">
+          <div class="curso-info">
+            <h3 class="curso-titulo">Inteligência Artificial com Python</h3>
+            <p class="curso-progresso">Conclusão: 50%</p>
+            <button class="continuar-button">Continuar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção de cursos concluídos -->
+      <section class="certificados-section">
+        <h2 class="section-title">🏅 Certificados</h2>
+        
+        <div class="curso-item">
+          <img class="curso-imagem" src="image2.png" alt="UI/UX Design">
+          <div class="curso-info">
+            <h3 class="curso-titulo">UI/UX Design para Iniciantes</h3>
+            <p class="curso-progresso">Conclusão: 100%</p>
+            <button class="certificado-button">Baixar certificado</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer igual ao da página de cursos -->
+    <footer class="rectangle-11">
+      <p class="footer-text">
+        © 2025 TecCursos - Todos os direitos reservados.<br>
+        ✉ contato@teccursos.com
+      </p>
+    </footer>
+  </div>
+    <!-- Widget VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="acessibilidade.js"></script>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    // Inicializa VLibras
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+    
+    // Controle do botão Libras
+    document.getElementById('librasButton').addEventListener('click', function() {
+      const vwAccessButton = document.querySelector('[vw-access-button]');
+      if (vwAccessButton) {
+        vwAccessButton.click();
+      }
+    });
+  </script>
+</body>
+</html>

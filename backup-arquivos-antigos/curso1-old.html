@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desenvolvimento Web Full Stack - TecCursos</title>
+  <link rel="stylesheet" href="./tela2.css">
+  <link rel="stylesheet" href="../acessibilidade.css">
+  <script src="../acessibilidade.js"></script>
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="header">
+      <a href="index.html"><img class="logo" src="logo-20.png" alt="TecCursos Logo"></a>
+      <a href="javascript:history.back()" class="voltar-button">← Voltar</a>
+    </header>
+
+    <main class="main-content">
+      <section class="curso-banner">
+        <img class="curso-imagem" src="image0.png" alt="Desenvolvimento Web Full Stack">
+         <div class="barra-acessibilidade">
+    <button id="aumentarFonte" title="Aumentar fonte">A +</button>
+    <button id="diminuirFonte" title="Diminuir fonte">A -</button>
+    <button id="fontePadrao" title="Fonte padrão">A</button>
+    <button id="contraste" title="Alto contraste">Contraste</button>
+  </div>
+
+  <!-- Botão Voltar ao Topo -->
+  <button id="topButton" title="Voltar ao topo">↑</button>
+        <h1 class="curso-titulo">Desenvolvimento Web Full Stack</h1>
+        <p class="curso-subtitulo">Crie aplicações completas do zero ao deploy</p>
+      </section>
+
+      <section class="curso-info">
+        <div class="info-column">
+          <h2 class="info-title">Informações do Curso:</h2>
+          <ul class="info-list">
+            <li>👨‍🏫 Instrutor: João Martins</li>
+            <li>🔰 Nível: Intermediário</li>
+            <li>⏱️ Duração: 40 horas</li>
+          </ul>
+
+          <h2 class="info-title">O que você vai aprender:</h2>
+          <ul class="info-list">
+            <li>✅ HTML5, CSS3 e JavaScript moderno</li>
+            <li>✅ Node.js com Express</li>
+            <li>✅ Bancos de dados relacionais e não-relacionais</li>
+            <li>✅ Deploy de aplicações</li>
+          </ul>
+        </div>
+
+        <div class="info-column">
+          <h2 class="info-title">Pré-requisitos:</h2>
+          <ul class="info-list">
+            <li>✔️ Noções básicas de lógica de programação</li>
+            <li>✔️ Computador com acesso à internet</li>
+          </ul>
+
+          <h2 class="info-title">Conteúdo Programático:</h2>
+          <ul class="info-list">
+            <li>Módulo 1 – Fundamentos da Web</li>
+            <li>Módulo 2 – Front-end moderno</li>
+            <li>Módulo 3 – Back-end com Node.js</li>
+            <li>Módulo 4 – Bancos de dados</li>
+            <li>Módulo 5 – Projeto completo</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="instrutor-section">
+        <h2 class="info-title">Sobre o Instrutor:</h2>
+        <p class="instrutor-descricao">
+          João Martins é desenvolvedor full stack com 10 anos de experiência e paixão
+          por ensinar programação de forma prática e direta ao ponto.
+        </p>
+      </section>
+
+      <div class="matricula-container">
+        <button class="matricula-button">Matricule-se agora</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-text">
+        © 2025 TecCursos - Todos os direitos reservados.<br>
+        ✉ contato@teccursos.com
+      </p>
+    </footer>
+  </div>
+    <!-- Widget VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="acessibilidade.js"></script>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    // Inicializa VLibras
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+    
+    // Controle do botão Libras
+    document.getElementById('librasButton').addEventListener('click', function() {
+      const vwAccessButton = document.querySelector('[vw-access-button]');
+      if (vwAccessButton) {
+        vwAccessButton.click();
+      }
+    });
+  </script>
+</body>
+</html>

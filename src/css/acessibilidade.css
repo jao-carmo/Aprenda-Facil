@@ -1,0 +1,244 @@
+/* Widget de Acessibilidade Flutuante */
+.accessibility-widget {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 9999;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Botão principal do widget */
+.accessibility-toggle {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 25px rgba(59, 130, 246, 0.4);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: pulse-accessibility 2s ease-in-out infinite;
+    position: relative;
+}
+
+@keyframes pulse-accessibility {
+    0%, 100% {
+        box-shadow: 0 6px 25px rgba(59, 130, 246, 0.4);
+    }
+    50% {
+        box-shadow: 0 8px 35px rgba(59, 130, 246, 0.6);
+    }
+}
+
+.accessibility-toggle:hover {
+    transform: scale(1.15);
+    box-shadow: 0 12px 40px rgba(59, 130, 246, 0.7);
+}
+
+.accessibility-toggle:active {
+    transform: scale(0.95);
+}
+
+.accessibility-toggle svg {
+    width: 32px;
+    height: 32px;
+    fill: white;
+}
+
+/* Menu do widget */
+.accessibility-menu {
+    position: fixed;
+    bottom: 110px;
+    left: 30px;
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    min-width: 250px;
+    max-width: 280px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease-out;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.accessibility-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.accessibility-menu h3 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    color: #0F172A;
+    border-bottom: 2px solid #3B82F6;
+    padding-bottom: 8px;
+}
+
+.accessibility-menu button {
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    padding: 12px 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s;
+    font-size: 14px;
+    color: #0F172A;
+    font-weight: 600;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.accessibility-menu button:hover {
+    background: #3B82F6;
+    color: white;
+    border-color: #3B82F6;
+    transform: translateX(4px);
+}
+
+.accessibility-menu button svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+/* Alto contraste */
+.alto-contraste {
+    background-color: #000 !important;
+    color: #fff !important;
+}
+
+.alto-contraste * {
+    background-color: #000 !important;
+    color: #fff !important;
+    border-color: #fff !important;
+}
+
+.alto-contraste a {
+    color: #ffff00 !important;
+    text-decoration: underline !important;
+}
+
+.alto-contraste button,
+.alto-contraste .btn {
+    background-color: #ffff00 !important;
+    color: #000 !important;
+    border: 2px solid #fff !important;
+}
+
+.alto-contraste .card,
+.alto-contraste .news-card,
+.alto-contraste .course-card,
+.alto-contraste .stat-card {
+    background: #1a1a1a !important;
+    border: 2px solid #fff !important;
+}
+
+.alto-contraste input,
+.alto-contraste textarea,
+.alto-contraste select {
+    background: #1a1a1a !important;
+    color: #fff !important;
+    border: 2px solid #fff !important;
+}
+
+.alto-contraste .badge {
+    background: #ffff00 !important;
+    color: #000 !important;
+}
+
+.alto-contraste img,
+.alto-contraste svg {
+    filter: contrast(1.2) brightness(1.1);
+    border: 2px solid #fff;
+}
+
+/* Manter gradientes da barra de acessibilidade mesmo em alto contraste */
+.alto-contraste .barra-acessibilidade {
+    background: #1a1a1a !important;
+    border-bottom: 3px solid #fbbf24 !important;
+}
+
+.alto-contraste .barra-acessibilidade button {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%) !important;
+    color: #1f2937 !important;
+    border: 2px solid #fef3c7 !important;
+}
+
+#topButton {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: #fff !important;
+}
+
+/* Botão para voltar ao topo */
+#topButton {
+    display: none;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;
+    border: none;
+    outline: none;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    cursor: pointer;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 26px;
+    width: 65px;
+    height: 65px;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4);
+    }
+    50% {
+        box-shadow: 0 8px 35px rgba(102, 126, 234, 0.6);
+    }
+}
+
+#topButton::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.5), rgba(118, 75, 162, 0.5));
+    opacity: 0;
+    transition: opacity 0.4s;
+    z-index: -1;
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+#topButton:hover::before {
+    opacity: 1;
+}
+
+#topButton:hover {
+    transform: translateY(-7px) scale(1.15);
+    box-shadow: 0 12px 40px rgba(102, 126, 234, 0.7);
+}
+
+#topButton:active {
+    transform: translateY(-3px) scale(1.1);
+}

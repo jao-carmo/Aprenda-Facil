@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - Aprenda Fácil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../src/css/design-system.css">
+    <link rel="stylesheet" href="../../src/css/acessibilidade.css">
+    <style>
+        body {
+            background: var(--gray-50);
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--secondary-500) 100%);
+            color: white;
+            padding: var(--space-8) 0;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: var(--space-4);
+        }
+
+        .stat-card {
+            background: white;
+            padding: var(--space-6);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: all var(--transition-base);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-number {
+            font-size: var(--text-4xl);
+            font-weight: 800;
+            font-family: var(--font-display);
+            background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--space-2);
+        }
+
+        .stat-label {
+            color: var(--gray-600);
+            font-size: var(--text-sm);
+            font-weight: 600;
+        }
+
+        .course-progress-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--space-4);
+            transition: all var(--transition-base);
+        }
+
+        .course-progress-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .achievement-badge {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #F59E0B, #EF4444);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .achievement-badge.locked {
+            background: var(--gray-300);
+            opacity: 0.5;
+        }
+
+        .achievement-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-2);
+            text-align: center;
+        }
+
+        .recommendation-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+        }
+
+        .recommendation-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .recommendation-image {
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary-400), var(--secondary-400));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .profile-header {
+                padding: var(--space-6) 0;
+            }
+
+            .profile-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Widget de Acessibilidade -->
+     <div class="accessibility-widget">
+        <button class="accessibility-toggle" aria-label="Abrir menu de acessibilidade" style="font-size: 2rem;">
+            ♿
+        </button>
+        
+        <div class="accessibility-menu">
+            <h3>Acessibilidade</h3>
+            <button onclick="accessibilityManager.increaseFont()" aria-label="Aumentar fonte">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg>
+                Aumentar Fonte
+            </button>
+            <button onclick="accessibilityManager.decreaseFont()" aria-label="Diminuir fonte">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg>
+                Diminuir Fonte
+            </button>
+            <button onclick="accessibilityManager.resetFont()" aria-label="Restaurar fonte">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+                Fonte Padrão
+            </button>
+            <button onclick="accessibilityManager.toggleHighContrast()" aria-label="Alto contraste">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93s3.05-7.44 7-7.93v15.86zm2-15.86c1.03.13 2 .45 2.87.93H13v-.93zM13 7h5.24c.25.31.48.65.68 1H13V7zm0 3h6.74c.08.33.15.66.19 1H13v-1zm0 9.93V19h2.87c-.87.48-1.84.8-2.87.93zM18.24 17H13v-1h5.92c-.2.35-.43.69-.68 1zm1.5-3H13v-1h6.93c-.04.34-.11.67-.19 1z"/></svg>
+                Alto Contraste
+            </button>
+        </div>
+    </div>
+
+    <!-- Profile Header -->
+    <section class="profile-header">
+        <div class="container">
+            <!-- Breadcrumbs e Botão Voltar -->
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-6);">
+                <div class="breadcrumbs" style="color: rgba(255,255,255,0.9);">
+                    <a href="../../index.html" style="color: white;">Início</a>
+                    <span class="breadcrumbs-separator">›</span>
+                    <span>Meu Perfil</span>
+                </div>
+                <a href="../cursos/index.html" class="btn btn-ghost" style="background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3); color: white; backdrop-filter: blur(10px);">
+                    ← Voltar para Cursos
+                </a>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: var(--space-6); flex-wrap: wrap;">
+                <div class="profile-avatar">👤</div>
+                <div style="flex: 1;">
+                    <h1 style="font-family: var(--font-display); font-size: var(--text-4xl); font-weight: 800; margin-bottom: var(--space-2);">
+                        Estudante
+                    </h1>
+                    <p style="opacity: 0.9; font-size: var(--text-lg); margin-bottom: var(--space-3);">
+                        Estudante • Membro desde Setembro 2025
+                    </p>
+                    <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
+                        <button class="btn" style="background: rgba(255,255,255,0.2); color: white; backdrop-filter: blur(10px);">
+                            Configurações
+                        </button>
+                        <button class="btn" style="background: rgba(255,255,255,0.2); color: white; backdrop-filter: blur(10px);">
+                            Notificações
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: var(--space-12) 0;">
+        <!-- Stats Grid -->
+        <div class="grid md:grid-cols-4" style="gap: var(--space-6); margin-bottom: var(--space-12);">
+            <div class="stat-card">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Cursos em Andamento</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1</div>
+                <div class="stat-label">Curso Concluído</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">45h</div>
+                <div class="stat-label">Horas Estudadas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Certificados</div>
+            </div>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-8);">
+            <!-- Left Column -->
+            <div>
+                <!-- Courses in Progress -->
+                <div style="margin-bottom: var(--space-8);">
+                    <h2 style="font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-6); color: var(--gray-800);">
+                        Meus Cursos
+                    </h2>
+
+                    <!-- Course 1 -->
+                    <div class="course-progress-card">
+                        <div style="display: flex; gap: var(--space-4); align-items: start; margin-bottom: var(--space-4);">
+                            <div style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary-500), var(--secondary-500)); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; color: white; flex-shrink: 0;">
+                                WEB
+                            </div>
+                            <div style="flex: 1;">
+                                <div class="badge badge-warning" style="background: var(--nivel-intermediario); color: white; margin-bottom: var(--space-2);">
+                                    Intermediário
+                                </div>
+                                <h3 style="font-weight: 700; font-size: var(--text-xl); margin-bottom: var(--space-2); color: var(--gray-800);">
+                                    Desenvolvimento Web Full Stack
+                                </h3>
+                                <p style="color: var(--gray-600); font-size: var(--text-sm); margin-bottom: var(--space-3);">
+                                    40 horas • 13/40 aulas concluídas
+                                </p>
+                                <div class="progress-container" style="margin-bottom: var(--space-3);">
+                                    <div class="progress-bar" style="width: 32%;"></div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="font-size: var(--text-sm); color: var(--gray-600); font-weight: 600;">32% completo</span>
+                                    <a href="../curso1/index.html" class="btn btn-sm btn-primary">Continuar →</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course 2 -->
+                    <div class="course-progress-card">
+                        <div style="display: flex; gap: var(--space-4); align-items: start; margin-bottom: var(--space-4);">
+                            <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #10B981, #3B82F6); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; color: white; flex-shrink: 0;">
+                                UX
+                            </div>
+                            <div style="flex: 1;">
+                                <div class="badge badge-success" style="background: var(--nivel-basico); color: white; margin-bottom: var(--space-2);">
+                                    Básico
+                                </div>
+                                <h3 style="font-weight: 700; font-size: var(--text-xl); margin-bottom: var(--space-2); color: var(--gray-800);">
+                                    UI/UX Design para Iniciantes
+                                </h3>
+                                <p style="color: var(--gray-600); font-size: var(--text-sm); margin-bottom: var(--space-3);">
+                                    30 horas • 12/30 aulas concluídas
+                                </p>
+                                <div class="progress-container" style="margin-bottom: var(--space-3);">
+                                    <div class="progress-bar" style="width: 40%; background: linear-gradient(90deg, #10B981, #3B82F6);"></div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="font-size: var(--text-sm); color: var(--gray-600); font-weight: 600;">40% completo</span>
+                                    <a href="../curso3/index.html" class="btn btn-sm btn-primary" style="background: linear-gradient(135deg, #10B981, #3B82F6);">Continuar →</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course 3 -->
+                    <div class="course-progress-card">
+                        <div style="display: flex; gap: var(--space-4); align-items: start; margin-bottom: var(--space-4);">
+                            <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #8B5CF6, #EC4899); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; color: white; flex-shrink: 0;">
+                                AI
+                            </div>
+                            <div style="flex: 1;">
+                                <div class="badge badge-error" style="background: var(--nivel-avancado); color: white; margin-bottom: var(--space-2);">
+                                    Avançado
+                                </div>
+                                <h3 style="font-weight: 700; font-size: var(--text-xl); margin-bottom: var(--space-2); color: var(--gray-800);">
+                                    Inteligência Artificial com Python
+                                </h3>
+                                <p style="color: var(--gray-600); font-size: var(--text-sm); margin-bottom: var(--space-3);">
+                                    60 horas • Curso iniciado recentemente
+                                </p>
+                                <div class="progress-container" style="margin-bottom: var(--space-3);">
+                                    <div class="progress-bar" style="width: 0%; background: linear-gradient(90deg, #8B5CF6, #EC4899);"></div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="font-size: var(--text-sm); color: var(--gray-600); font-weight: 600;">0% completo</span>
+                                    <a href="../curso2/index.html" class="btn btn-sm btn-primary" style="background: linear-gradient(135deg, #8B5CF6, #EC4899);">Começar →</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievements -->
+                <div style="margin-bottom: var(--space-8);">
+                    <h2 style="font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-6); color: var(--gray-800);">
+                        Conquistas
+                    </h2>
+
+                    <div class="card" style="padding: var(--space-6);">
+                        <div class="grid md:grid-cols-4" style="gap: var(--space-6);">
+                            <div class="achievement-item">
+                                <div class="achievement-badge" style="background: linear-gradient(135deg, var(--primary-500), var(--secondary-500)); color: white; font-weight: 700;">1</div>
+                                <div>
+                                    <div style="font-weight: 700; font-size: var(--text-sm); color: var(--gray-800);">Primeira Aula</div>
+                                    <div style="font-size: var(--text-xs); color: var(--gray-600);">Conquistado</div>
+                                </div>
+                            </div>
+
+                            <div class="achievement-item">
+                                <div class="achievement-badge" style="background: linear-gradient(135deg, #DC2626, #F59E0B); color: white; font-weight: 700;">7</div>
+                                <div>
+                                    <div style="font-weight: 700; font-size: var(--text-sm); color: var(--gray-800);">Sequência 7 Dias</div>
+                                    <div style="font-size: var(--text-xs); color: var(--gray-600);">Conquistado</div>
+                                </div>
+                            </div>
+
+                            <div class="achievement-item">
+                                <div class="achievement-badge" style="background: linear-gradient(135deg, #F59E0B, #10B981); color: white; font-weight: 700;">✓</div>
+                                <div>
+                                    <div style="font-weight: 700; font-size: var(--text-sm); color: var(--gray-800);">Primeiro Curso</div>
+                                    <div style="font-size: var(--text-xs); color: var(--gray-600);">Conquistado</div>
+                                </div>
+                            </div>
+
+                            <div class="achievement-item">
+                                <div class="achievement-badge locked">🎓</div>
+                                <div>
+                                    <div style="font-weight: 700; font-size: var(--text-sm); color: var(--gray-600);">Expert</div>
+                                    <div style="font-size: var(--text-xs); color: var(--gray-500);">Bloqueado</div>
+                                </div>
+                            </div>
+
+                            <div class="achievement-item">
+                                <div class="achievement-badge locked">💎</div>
+                                <div>
+                                    <div style="font-weight: 700; font-size: var(--text-sm); color: var(--gray-600);">Mestre</div>
+                                    <div style="font-size: var(--text-xs); color: var(--gray-500);">Bloqueado</div>
+                                </div>
+                            </div>
+
+                            <div class="achievement-item">
+                                <div class="achievement-badge locked">👑</div>
+                                <div>
+                                    <div style="font-weight: 700; font-size: var(--text-sm); color: var(--gray-600);">Lenda</div>
+                                    <div style="font-size: var(--text-xs); color: var(--gray-500);">Bloqueado</div>
+                                </div>
+                            </div>
+
+                            <div class="achievement-item">
+                                <div class="achievement-badge">💬</div>
+                                <div>
+                                    <div style="font-weight: 700; font-size: var(--text-sm); color: var(--gray-800);">Participativo</div>
+                                    <div style="font-size: var(--text-xs); color: var(--gray-600);">Conquistado</div>
+                                </div>
+                            </div>
+
+                            <div class="achievement-item">
+                                <div class="achievement-badge">🌟</div>
+                                <div>
+                                    <div style="font-weight: 700; font-size: var(--text-sm); color: var(--gray-800);">5 Estrelas</div>
+                                    <div style="font-size: var(--text-xs); color: var(--gray-600);">Conquistado</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <!-- Learning Streak -->
+                <div class="card" style="padding: var(--space-6); margin-bottom: var(--space-6);">
+                    <h3 style="font-weight: 700; margin-bottom: var(--space-4); color: var(--gray-800);">
+                        🔥 Sequência de Estudos
+                    </h3>
+                    <div style="text-align: center;">
+                        <div style="font-size: 4rem; margin-bottom: var(--space-2);">🔥</div>
+                        <div style="font-size: var(--text-4xl); font-weight: 800; color: var(--primary-600); font-family: var(--font-display); margin-bottom: var(--space-2);">
+                            7 dias
+                        </div>
+                        <p style="color: var(--gray-600); font-size: var(--text-sm);">
+                            Continue estudando para manter sua sequência!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Weekly Goal -->
+                <div class="card" style="padding: var(--space-6); margin-bottom: var(--space-6);">
+                    <h3 style="font-weight: 700; margin-bottom: var(--space-4); color: var(--gray-800);">
+                        Meta Semanal
+                    </h3>
+                    <div style="margin-bottom: var(--space-4);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2);">
+                            <span style="color: var(--gray-600); font-size: var(--text-sm);">7h / 10h</span>
+                            <span style="color: var(--gray-600); font-size: var(--text-sm); font-weight: 700;">70%</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                    <p style="color: var(--gray-600); font-size: var(--text-sm);">
+                        Faltam apenas 3 horas para completar sua meta!
+                    </p>
+                </div>
+
+                <!-- Recommendations -->
+                <div style="margin-bottom: var(--space-6);">
+                    <h3 style="font-weight: 700; margin-bottom: var(--space-4); color: var(--gray-800);">
+                        Recomendados para Você
+                    </h3>
+
+                    <div class="recommendation-card" style="margin-bottom: var(--space-4);">
+                        <div class="recommendation-image" style="font-weight: 700; color: white; font-size: 1.5rem;">APP</div>
+                        <div style="padding: var(--space-4);">
+                            <div class="badge badge-success" style="background: var(--nivel-basico); color: white; font-size: var(--text-xs); margin-bottom: var(--space-2);">
+                                Básico
+                            </div>
+                            <h4 style="font-weight: 700; margin-bottom: var(--space-2); color: var(--gray-800); font-size: var(--text-base);">
+                                Desenvolvimento Mobile
+                            </h4>
+                            <p style="color: var(--gray-600); font-size: var(--text-sm); margin-bottom: var(--space-3);">
+                                35h • React Native
+                            </p>
+                            <a href="../cursos/index.html" class="btn btn-sm btn-ghost" style="width: 100%;">
+                                Ver Curso
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="recommendation-card">
+                        <div class="recommendation-image" style="font-weight: 700; color: white; font-size: 1.5rem;">CLOUD</div>
+                        <div style="padding: var(--space-4);">
+                            <div class="badge badge-warning" style="background: var(--nivel-intermediario); color: white; font-size: var(--text-xs); margin-bottom: var(--space-2);">
+                                Intermediário
+                            </div>
+                            <h4 style="font-weight: 700; margin-bottom: var(--space-2); color: var(--gray-800); font-size: var(--text-base);">
+                                Cloud Computing
+                            </h4>
+                            <p style="color: var(--gray-600); font-size: var(--text-sm); margin-bottom: var(--space-3);">
+                                45h • AWS & Azure
+                            </p>
+                            <a href="../cursos/index.html" class="btn btn-sm btn-ghost" style="width: 100%;">
+                                Ver Curso
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card" style="padding: var(--space-6);">
+                    <h3 style="font-weight: 700; margin-bottom: var(--space-4); color: var(--gray-800);">
+                        ⚡ Ações Rápidas
+                    </h3>
+                    <a href="../cursos/index.html" class="btn btn-ghost" style="width: 100%; justify-content: start; margin-bottom: var(--space-2);">
+                        Explorar Cursos
+                    </a>
+                    <a href="../noticias/index.html" class="btn btn-ghost" style="width: 100%; justify-content: start; margin-bottom: var(--space-2);">
+                        📰 Ver Notícias
+                    </a>
+                    <a href="../contato/index.html" class="btn btn-ghost" style="width: 100%; justify-content: start;">
+                        💬 Suporte
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Botão Voltar ao Topo -->
+    <button id="topButton" onclick="accessibilityManager.scrollToTop()" aria-label="Voltar ao topo">↑</button>
+
+    <!-- VLibras -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+
+    <!-- Scripts -->
+    <script src="../../src/js/acessibilidade.js"></script>
+    <script>
+        const accessibilityManager = new AccessibilityManager();
+    </script>
+</body>
+</html>
